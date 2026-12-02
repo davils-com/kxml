@@ -66,7 +66,15 @@ class XmlPolymorphismTest : FunSpec({
         }
 
         test("names the type of the root") {
+            @Suppress("HttpUrlsUsage")
             val grantee: Grantee = Grantee.Group("http://acs.amazonaws.com/groups/global/AllUsers")
+            val text = acl.encodeToString(grantee)
+
+            acl.decodeFromString<Grantee>(text) shouldBe grantee
+        }
+
+        test("names every type of the hierarchy") {
+            val grantee: Grantee = Grantee.Name("owner")
             val text = acl.encodeToString(grantee)
 
             acl.decodeFromString<Grantee>(text) shouldBe grantee

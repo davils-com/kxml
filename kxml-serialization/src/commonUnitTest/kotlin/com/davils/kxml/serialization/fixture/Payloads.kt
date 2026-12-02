@@ -19,6 +19,7 @@ package com.davils.kxml.serialization.fixture
 private const val LINE_BREAK: String = "\n"
 
 internal object Payloads {
+    @Suppress("HttpUrlsUsage")
     const val S3: String = "http://s3.amazonaws.com/doc/2006-03-01/"
 
     const val XSI: String = "http://www.w3.org/2001/XMLSchema-instance"
