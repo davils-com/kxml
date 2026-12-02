@@ -43,6 +43,8 @@ private const val CASES: Int = 500
 private const val PATH: String = "PATH"
 private const val NINE: Double = 9.0
 private const val MOST_STEPS: Int = 3
+
+@Suppress("HttpUrlsUsage")
 private const val DISALLOW_DOCTYPE: String = "http://apache.org/xml/features/disallow-doctype-decl"
 
 private val expressions: List<String> = listOf(

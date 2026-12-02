@@ -197,8 +197,7 @@ class XmlDiffTest : FunSpec({
             diff.toString() shouldBe "XmlDiff(work=6)"
             diff.equals("x") shouldBe false
         }
-    }
-    context("the work of a diff") {
+
         test("grows linearly with the siblings it aligns") {
             val small = changedPair(DIFF_GROWTH)
             val large = changedPair(DIFF_GROWTH * GROWTH_FACTOR)

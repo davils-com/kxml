@@ -55,9 +55,13 @@ private val outsideWithComments: String = """
     |<!-- Comment 2 -->
     |<!-- Comment 3 -->
 """.trimMargin()
+
+@Suppress("HttpUrlsUsage")
 private const val TAGS: String = """<doc xmlns:b="http://www.ietf.org" xmlns:a="http://www.w3.org" """ +
     """xmlns="http://example.org"><e1/><e2 xmlns:b="http://www.ietf.org" b:attr="sorted" attr2="all" """ +
     """a:attr="out" attr="I'm"></e2></doc>"""
+
+@Suppress("HttpUrlsUsage")
 private val subsetDocument: String = """
     |<!DOCTYPE doc [<!ATTLIST e2 xml:space (default|preserve) 'preserve'>]>
     |<doc xmlns="http://www.ietf.org" xmlns:w3c="http://www.w3.org" xml:base="something/else">
@@ -71,6 +75,8 @@ private val subsetDocument: String = """
 private const val SUBSET_EXPRESSION: String = "(//. | //@* | //namespace::*)[self::ietf:e1 or " +
     "(parent::ietf:e1 and not(self::text() or self::e2)) or " +
     "count(//*[@id = 'E3'] | ancestor-or-self::node()) = count(ancestor-or-self::node())]"
+
+@Suppress("HttpUrlsUsage")
 private const val EXCLUSIVE_DOCUMENT: String = """<n0:local xmlns:n0="foo:bar" xmlns:n3="ftp://example.org">""" +
     """<n1:elem2 xmlns:n1="http://example.net" xml:lang="en"><n3:stuff xmlns:n3="ftp://example.org"/>""" +
     "</n1:elem2></n0:local>"
@@ -87,7 +93,10 @@ private fun namespaced(children: Int): String {
     return "<r $declarations>" + "<c/>".repeat(children) + "</r>"
 }
 
+@Suppress("HttpUrlsUsage")
 private val ietf: Map<String, String> = mapOf("ietf" to "http://www.ietf.org")
+
+@Suppress("HttpUrlsUsage")
 private val example: Map<String, String> = mapOf("n1" to "http://example.net")
 
 private const val EMPTY_A: String = "<a></a>"
@@ -108,12 +117,13 @@ private fun subsetOf(
     return bytes.decodeToString()
 }
 
-private fun withSubset(text: String): XmlDocument {
+private fun subsetParsed(): XmlDocument {
     val reader = xml { doctype = XmlDoctype.Internal }
-    val parsed = reader.parse(text).shouldBeInstanceOf<XmlParseResult.Parsed>()
+    val parsed = reader.parse(subsetDocument).shouldBeInstanceOf<XmlParseResult.Parsed>()
     return parsed.document
 }
 
+@Suppress("HttpUrlsUsage")
 class XmlCanonicalizerTest : FunSpec({
     context("a whole document") {
         test("loses its declaration and keeps what surrounds the document element on lines of its own") {
@@ -182,7 +192,7 @@ class XmlCanonicalizerTest : FunSpec({
 
     context("a document subset") {
         test("imports every attribute of the XML namespace into orphans under Canonical XML 1.0") {
-            val document = withSubset(subsetDocument)
+            val document = subsetParsed()
 
             subsetOf(
                 document = document,
@@ -195,7 +205,7 @@ class XmlCanonicalizerTest : FunSpec({
         }
 
         test("imports xml:lang and xml:space and joins xml:base under Canonical XML 1.1") {
-            val document = withSubset(subsetDocument)
+            val document = subsetParsed()
 
             subsetOf(
                 document = document,

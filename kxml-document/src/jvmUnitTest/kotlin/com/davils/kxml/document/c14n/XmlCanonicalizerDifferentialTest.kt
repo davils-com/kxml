@@ -60,6 +60,7 @@ private val whitespace: String = """
     |</doc>
 """.trimMargin()
 
+@Suppress("HttpUrlsUsage")
 private val documents: List<String> = listOf(
     outside,
     whitespace,

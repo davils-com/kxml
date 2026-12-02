@@ -225,8 +225,8 @@ class XmlPatchErrorTest : FunSpec({
             entry shouldBe plain.entries.single()
             entry.hashCode() shouldBe plain.entries.single().hashCode()
             entry.equals("p") shouldBe false
-            entry.equals(mapOf("q" to URN_P).entries.single()) shouldBe false
-            entry.equals(mapOf("p" to URN_Q).entries.single()) shouldBe false
+            entry shouldNotBe mapOf("q" to URN_P).entries.single()
+            entry shouldNotBe mapOf("p" to URN_Q).entries.single()
         }
 
         test("compare by kind, selector, namespaces and content") {

@@ -59,14 +59,14 @@ private fun deepDocumentOf(text: String): XmlDocument {
 
 private fun flat(count: Int): String = "<r>" + "<a>x</a><b>x</b>".repeat(count) + "</r>"
 
-private fun nested(levels: Int, declarations: Int): String {
-    val open = (0..<levels).joinToString(separator = "") { level ->
-        val bindings = (0..<declarations).joinToString(separator = " ") { index ->
+private fun nested(): String {
+    val open = (0..<LEVELS).joinToString(separator = "") { level ->
+        val bindings = (0..<DECLARATIONS).joinToString(separator = " ") { index ->
             "xmlns:p${level}x$index='urn:$index'"
         }
         "<e $bindings>"
     }
-    return open + "</e>".repeat(levels)
+    return open + "</e>".repeat(LEVELS)
 }
 
 class XPathEvaluationTest : FunSpec({
@@ -112,7 +112,7 @@ class XPathEvaluationTest : FunSpec({
         test("are bound to strings, numbers and booleans by their expanded names") {
             val document = documentOf("<a/>")
             val prefixed = XmlName(local = "v", namespace = "urn:v")
-            val query = XPath.parse("concat(\$v, \$w:v, \$t)", namespaces = mapOf("w" to "urn:v"))
+            val query = XPath.parse($$"concat($v, $w:v, $t)", namespaces = mapOf("w" to "urn:v"))
             val variables = mapOf(
                 variable to XPathValue.Text("x"),
                 prefixed to XPathValue.Number(2.0),
@@ -126,8 +126,8 @@ class XPathEvaluationTest : FunSpec({
             val document = documentOf("<a/>")
             val nodes = XPath.parse("/a").evaluate(document)
 
-            shouldThrow<IllegalArgumentException> { XPath.parse("\$v").evaluate(document) }
-            shouldThrow<IllegalArgumentException> { XPath.parse("\$v").evaluate(document, mapOf(variable to nodes)) }
+            shouldThrow<IllegalArgumentException> { XPath.parse($$"$v").evaluate(document) }
+            shouldThrow<IllegalArgumentException> { XPath.parse($$"$v").evaluate(document, mapOf(variable to nodes)) }
         }
     }
 
@@ -167,7 +167,7 @@ class XPathEvaluationTest : FunSpec({
         }
 
         test("keep the namespace axis from exploding") {
-            val document = documentOf(nested(levels = LEVELS, declarations = DECLARATIONS))
+            val document = documentOf(nested())
             val limits = xmlLimits { maximumQuerySteps = SMALL.toLong() }
 
             shouldThrow<XmlDocumentLimitException> {
