@@ -71,9 +71,11 @@ internal class DiffWalk(
         val matches = Alignment.matches(old = oldKeys, new = newKeys).map { (left, right) ->
             left + oldRange.first to right + newRange.first
         }
-        val first = listOf(oldRange.first - 1 to newRange.first - 1)
-        val last = listOf(oldRange.last + 1 to newRange.last + 1)
-        val bounds = first + matches + last
+        val bounds = buildList {
+            add(oldRange.first - 1 to newRange.first - 1)
+            addAll(matches)
+            add(oldRange.last + 1 to newRange.last + 1)
+        }
         val gaps = bounds.indices.reversed().drop(1)
         return gaps.all { gap ->
             val (leftOld, leftNew) = bounds[gap]
@@ -141,7 +143,7 @@ internal class DiffWalk(
 
     private fun gapAligned(siblings: Siblings, oldRange: IntRange, newRange: IntRange): Boolean {
         val isOneSided = oldRange.isEmpty() || newRange.isEmpty()
-        if (isOneSided) return removed(siblings, oldRange) && inserted(siblings, oldRange, newRange)
+        if (isOneSided) return exchanged(siblings, oldRange, newRange)
         return replacedSingle(siblings, oldRange, newRange) || replacedPlain(siblings, oldRange, newRange)
     }
 
@@ -160,12 +162,11 @@ internal class DiffWalk(
         return isRemovable
     }
 
-    private fun inserted(siblings: Siblings, oldRange: IntRange, newRange: IntRange): Boolean {
-        if (newRange.isEmpty()) return true
+    private fun inserted(siblings: Siblings, oldRange: IntRange, newRange: IntRange) {
+        if (newRange.isEmpty()) return
         val content = newRange.map { index -> source.nodeAt(siblings.new[index]) }
         budget.charge(content.size.toLong())
         operations += anchored(siblings, content, after = oldRange.first - 1)
-        return true
     }
 
     private fun anchored(siblings: Siblings, content: List<XmlNode>, after: Int): XmlPatchOperation {
@@ -196,7 +197,13 @@ internal class DiffWalk(
         val hasOldText = touched.any { index -> isText(siblings, index) }
         val hasNewText = newRange.any { index -> new.kind(siblings.new[index]) == NodeKind.Text }
         if (hasOldText || hasNewText) return false
-        return removed(siblings, oldRange) && inserted(siblings, oldRange, newRange)
+        return exchanged(siblings, oldRange, newRange)
+    }
+
+    private fun exchanged(siblings: Siblings, oldRange: IntRange, newRange: IntRange): Boolean {
+        val isRemoved = removed(siblings, oldRange)
+        if (isRemoved) inserted(siblings, oldRange, newRange)
+        return isRemoved
     }
 
     private fun isText(siblings: Siblings, index: Int): Boolean =

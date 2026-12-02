@@ -30,18 +30,14 @@ private const val STEP: Char = '/'
  * The origins are found by comparison, never by hash code, so paths an attacker chose to collide cannot make a lookup
  * slow.
  *
- * @param document the merged document.
+ * @property document the merged document.
  * @param origins the layer of every node, by the path of the node.
  * @since 1.0.0
  */
-public class XmlMerged internal constructor(document: XmlDocument, private val origins: OrderedMap<String, String>) {
-    /**
-     * The merged document.
-     *
-     * @since 1.0.0
-     */
-    public val document: XmlDocument = document
-
+public class XmlMerged internal constructor(
+    public val document: XmlDocument,
+    private val origins: OrderedMap<String, String>,
+) {
     /**
      * The path of every element, attribute, text, comment and processing instruction of [document], in document
      * order. A path names every step by its qualified name or its node test and its position among the siblings of

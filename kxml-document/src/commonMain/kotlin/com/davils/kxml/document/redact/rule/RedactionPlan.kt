@@ -19,7 +19,7 @@ import com.davils.kxml.document.navigation.DocumentModel
 import com.davils.kxml.document.navigation.NodeSet
 
 internal class RedactionPlan(
-    private val model: DocumentModel,
+    model: DocumentModel,
     private val whole: NodeSet,
     val values: Map<Int, String>,
 ) {

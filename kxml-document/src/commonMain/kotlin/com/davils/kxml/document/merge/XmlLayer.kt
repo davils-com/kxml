@@ -25,17 +25,10 @@ import com.davils.kxml.core.node.XmlDocument
  * One layer of a merge: a document and the name that marks the nodes it contributes.
  *
  * @property name the name of the layer, such as `defaults` or `production`, which the origins of a merge name.
- * @param document the document of the layer.
+ * @property document the document of the layer.
  * @since 1.0.0
  */
-public class XmlLayer(public val name: String, document: XmlDocument) {
-    /**
-     * The document of the layer.
-     *
-     * @since 1.0.0
-     */
-    public val document: XmlDocument = document
-
+public class XmlLayer(public val name: String, public val document: XmlDocument) {
     /**
      * Returns whether [other] is a layer with the same name and an equal document.
      *

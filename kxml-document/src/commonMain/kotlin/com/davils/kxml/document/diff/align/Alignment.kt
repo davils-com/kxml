@@ -28,10 +28,11 @@ internal object Alignment {
             oldKeys = old.subList(fromIndex = prefix, toIndex = old.size - suffix),
             newKeys = new.subList(fromIndex = prefix, toIndex = new.size - suffix),
         )
-        val head = (0..<prefix).map { index -> index to index }
-        val shifted = middle.map { (left, right) -> left + prefix to right + prefix }
-        val tail = (0..<suffix).map { offset -> old.size - suffix + offset to new.size - suffix + offset }
-        return head + shifted + tail
+        return buildList {
+            (0..<prefix).mapTo(this) { index -> index to index }
+            middle.mapTo(this) { (left, right) -> left + prefix to right + prefix }
+            (0..<suffix).mapTo(this) { offset -> old.size - suffix + offset to new.size - suffix + offset }
+        }
     }
 
     fun middleCells(old: List<String>, new: List<String>): Long {

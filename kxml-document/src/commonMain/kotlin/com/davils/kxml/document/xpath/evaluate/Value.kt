@@ -16,9 +16,7 @@
 package com.davils.kxml.document.xpath.evaluate
 
 internal sealed interface Value {
-    class Nodes(keys: LongArray) : Value {
-        val keys: LongArray = keys
-    }
+    class Nodes(val keys: LongArray) : Value
 
     data class Text(val value: String) : Value
 

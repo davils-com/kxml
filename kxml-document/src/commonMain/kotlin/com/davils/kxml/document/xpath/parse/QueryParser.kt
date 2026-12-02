@@ -79,10 +79,9 @@ private val multiplications: Map<TokenKind, Operation> = mapOf(
 
 internal class QueryParser(
     private val tokens: List<Token>,
-    names: QueryNames,
+    private val names: QueryNames,
     private val maximumNesting: Int,
 ) {
-    private val names: QueryNames = names
     private var position: Int = 0
     private var depth: Int = 0
 

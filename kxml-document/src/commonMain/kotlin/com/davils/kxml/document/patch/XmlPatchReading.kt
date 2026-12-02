@@ -24,17 +24,10 @@ public sealed interface XmlPatchReading {
     /**
      * The document is a patch.
      *
-     * @param patch the patch, ready to apply.
+     * @property patch the patch, ready to apply.
      * @since 1.0.0
      */
-    public class Read internal constructor(patch: XmlPatch) : XmlPatchReading {
-        /**
-         * The patch, ready to apply.
-         *
-         * @since 1.0.0
-         */
-        public val patch: XmlPatch = patch
-
+    public class Read internal constructor(public val patch: XmlPatch) : XmlPatchReading {
         /**
          * Returns the number of operations, such as `Read(operations=3)`.
          *
@@ -47,17 +40,10 @@ public sealed interface XmlPatchReading {
     /**
      * The document is no patch.
      *
-     * @param error why it was refused.
+     * @property error why it was refused.
      * @since 1.0.0
      */
-    public class Refused internal constructor(error: XmlPatchError) : XmlPatchReading {
-        /**
-         * Why the document was refused.
-         *
-         * @since 1.0.0
-         */
-        public val error: XmlPatchError = error
-
+    public class Refused internal constructor(public val error: XmlPatchError) : XmlPatchReading {
         /**
          * Returns the error, such as `Refused(XmlPatchError(invalid-diff-format at 1: ...))`.
          *

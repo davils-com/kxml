@@ -66,7 +66,12 @@ internal class TreeEditor(
     }
 
     private fun topLevel(change: (List<XmlNode>) -> List<XmlNode>): XmlDocument {
-        val changed = change(document.prolog + document.root + document.epilog)
+        val top = buildList {
+            addAll(document.prolog)
+            add(document.root)
+            addAll(document.epilog)
+        }
+        val changed = change(top)
         val elements = changed.count { node -> node is XmlNode.Element }
         if (elements != 1) throw PatchFailure(XmlPatchErrorCode.InvalidRootElementOperation, ONE_ROOT)
         if (!changed.all(::isTopLevel)) throw PatchFailure(XmlPatchErrorCode.InvalidXmlPrologOperation, NO_TEXT)

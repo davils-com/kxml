@@ -73,17 +73,10 @@ public sealed interface XPathValue {
     /**
      * A string.
      *
-     * @param value the string, which may hold any text.
+     * @property value the string, which may hold any text.
      * @since 1.0.0
      */
-    public class Text(value: String) : XPathValue {
-        /**
-         * The string.
-         *
-         * @since 1.0.0
-         */
-        public val value: String = value
-
+    public class Text(public val value: String) : XPathValue {
         /**
          * Returns whether [other] is a string with the same characters.
          *
@@ -113,17 +106,10 @@ public sealed interface XPathValue {
     /**
      * A number, an IEEE 754 double as XPath 1.0 defines it.
      *
-     * @param value the number, which may be not a number or infinite.
+     * @property value the number, which may be not a number or infinite.
      * @since 1.0.0
      */
-    public class Number(value: Double) : XPathValue {
-        /**
-         * The number.
-         *
-         * @since 1.0.0
-         */
-        public val value: Double = value
-
+    public class Number(public val value: Double) : XPathValue {
         /**
          * Returns whether [other] is a number with the same bits; not a number equals not a number, and `0` does not
          * equal `-0`.
@@ -154,17 +140,10 @@ public sealed interface XPathValue {
     /**
      * A boolean.
      *
-     * @param isTrue the boolean.
+     * @property isTrue the boolean.
      * @since 1.0.0
      */
-    public class Truth(isTrue: Boolean) : XPathValue {
-        /**
-         * The boolean.
-         *
-         * @since 1.0.0
-         */
-        public val isTrue: Boolean = isTrue
-
+    public class Truth(public val isTrue: Boolean) : XPathValue {
         /**
          * Returns whether [other] is the same boolean.
          *

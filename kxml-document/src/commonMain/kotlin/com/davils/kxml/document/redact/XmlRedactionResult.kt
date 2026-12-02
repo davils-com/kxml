@@ -32,23 +32,19 @@ public sealed interface XmlRedactionResult {
      * The tree was redacted.
      *
      * @param edits the edits of the text, in the order of their ranges.
-     * @param tree the redacted tree.
+     * @property tree the redacted tree.
      * @since 1.0.0
      */
-    public class Redacted internal constructor(edits: List<TextEdit>, tree: XmlSyntaxTree) : XmlRedactionResult {
+    public class Redacted internal constructor(
+        edits: List<TextEdit>,
+        public val tree: XmlSyntaxTree,
+    ) : XmlRedactionResult {
         /**
          * The edits of the text, in the order of their ranges, which cannot be changed.
          *
          * @since 1.0.0
          */
         public val edits: List<TextEdit> = edits.immutableList()
-
-        /**
-         * The redacted tree.
-         *
-         * @since 1.0.0
-         */
-        public val tree: XmlSyntaxTree = tree
 
         /**
          * Returns the number of edits, such as `Redacted(edits=2)`, without the text.
@@ -62,17 +58,10 @@ public sealed interface XmlRedactionResult {
     /**
      * The tree was not redacted.
      *
-     * @param reason why the redaction refused.
+     * @property reason why the redaction refused.
      * @since 1.0.0
      */
-    public class Refused internal constructor(reason: XmlRedactionRefusal) : XmlRedactionResult {
-        /**
-         * Why the redaction refused.
-         *
-         * @since 1.0.0
-         */
-        public val reason: XmlRedactionRefusal = reason
-
+    public class Refused internal constructor(public val reason: XmlRedactionRefusal) : XmlRedactionResult {
         /**
          * Returns the reason, such as `Refused(Undecidable)`.
          *

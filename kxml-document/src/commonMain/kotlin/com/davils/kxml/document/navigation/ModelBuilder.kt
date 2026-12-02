@@ -36,7 +36,11 @@ internal class ModelBuilder {
 
     fun build(document: XmlDocument): DocumentModel {
         add(kind = NodeKind.Root, parent = -1, name = null, value = null, range = null, index = -1)
-        val top = document.prolog + document.root + document.epilog
+        val top = buildList {
+            addAll(document.prolog)
+            add(document.root)
+            addAll(document.epilog)
+        }
         val pending = ArrayDeque<Step>()
         pending.addLast(Step.Close(DocumentModel.ROOT))
         for (index in top.indices.reversed()) {

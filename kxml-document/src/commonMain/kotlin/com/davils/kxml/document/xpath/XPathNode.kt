@@ -29,33 +29,19 @@ import com.davils.kxml.core.name.XmlName
  * @property name the expanded name of an element or an attribute with the prefix it was written with; the target of a
  * processing instruction and the prefix of a namespace node as a local name; `null` for the root, a text, a comment
  * and the namespace node of the default namespace.
- * @param value the string-value of the node: the text of an element or the root, the value of an attribute, the
+ * @property value the string-value of the node: the text of an element or the root, the value of an attribute, the
  * URI of a namespace node, the text of a comment or a text node and the data of a processing instruction. It may be
  * sensitive and never appears in [toString].
- * @param range where the node stands in the text of the document, or `null` when the document was built in code
+ * @property range where the node stands in the text of the document, or `null` when the document was built in code
  * and for namespace nodes.
  * @since 1.0.0
  */
 public class XPathNode internal constructor(
     public val kind: XPathNodeKind,
     public val name: XmlName?,
-    value: String,
-    range: TextRange?,
+    public val value: String,
+    public val range: TextRange?,
 ) {
-    /**
-     * The string-value of the node, which may be sensitive.
-     *
-     * @since 1.0.0
-     */
-    public val value: String = value
-
-    /**
-     * Where the node stands in the text of the document, or `null`.
-     *
-     * @since 1.0.0
-     */
-    public val range: TextRange? = range
-
     private val values: List<Any?> get() = listOf(kind, name, value, range)
 
     /**

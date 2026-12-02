@@ -26,17 +26,10 @@ public sealed interface XmlPatchResult {
     /**
      * Every operation applied.
      *
-     * @param document the patched document.
+     * @property document the patched document.
      * @since 1.0.0
      */
-    public class Applied internal constructor(document: XmlDocument) : XmlPatchResult {
-        /**
-         * The patched document.
-         *
-         * @since 1.0.0
-         */
-        public val document: XmlDocument = document
-
+    public class Applied internal constructor(public val document: XmlDocument) : XmlPatchResult {
         /**
          * Returns `Applied`, without the document.
          *
@@ -49,17 +42,10 @@ public sealed interface XmlPatchResult {
     /**
      * An operation failed; the target document is unchanged.
      *
-     * @param error why the operation failed.
+     * @property error why the operation failed.
      * @since 1.0.0
      */
-    public class Failed internal constructor(error: XmlPatchError) : XmlPatchResult {
-        /**
-         * Why the operation failed.
-         *
-         * @since 1.0.0
-         */
-        public val error: XmlPatchError = error
-
+    public class Failed internal constructor(public val error: XmlPatchError) : XmlPatchResult {
         /**
          * Returns the error, such as `Failed(XmlPatchError(unlocated-node at 0: ...))`.
          *

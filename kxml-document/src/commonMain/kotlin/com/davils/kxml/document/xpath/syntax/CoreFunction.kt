@@ -51,6 +51,6 @@ internal enum class CoreFunction(
     ;
 
     companion object {
-        fun of(label: kotlin.String): CoreFunction? = entries.firstOrNull { function -> function.label == label }
+        fun of(label: String): CoreFunction? = entries.firstOrNull { function -> function.label == label }
     }
 }

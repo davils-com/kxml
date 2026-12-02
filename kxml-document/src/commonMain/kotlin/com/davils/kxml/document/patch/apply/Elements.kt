@@ -37,7 +37,11 @@ internal fun XmlNode.Element.rebuilt(
 internal fun <T> List<T>.replaced(range: IntRange, nodes: List<T>): List<T> {
     val before = subList(fromIndex = 0, toIndex = range.first)
     val after = subList(fromIndex = range.last + 1, toIndex = size)
-    return before + nodes + after
+    return buildList {
+        addAll(before)
+        addAll(nodes)
+        addAll(after)
+    }
 }
 
 internal fun textOf(nodes: List<XmlNode>): String? {
