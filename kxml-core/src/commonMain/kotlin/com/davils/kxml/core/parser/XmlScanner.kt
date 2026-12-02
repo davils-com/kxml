@@ -146,12 +146,15 @@ internal class XmlScanner(
                 "The element <${open.last().qualified}> is not closed",
             )
         }
-        if (characters.isExpandableReference()) return enterEntity()
+        if (characters.isExpandableReference()) {
+            enterEntity()
+            return null
+        }
         val (_, reader) = contentReaders.first { (prefix, _) -> cursor.startsWith(prefix) }
         return reader()
     }
 
-    private fun enterEntity(): XmlEvent? {
+    private fun enterEntity() {
         val start = cursor.offset
         val name = characters.referencedName().orEmpty()
         cursor.advance(name.length + REFERENCE_DELIMITERS)
@@ -163,11 +166,10 @@ internal class XmlScanner(
         if (replacement == null) {
             val request = entry.request(XmlResourceKind.ExternalEntity, entity)
             entry.enter(request = request, range = range, isPadded = false)
-            return null
+            return
         }
         expansion.charge(length = replacement.length, depth = cursor.depth, range = range)
         cursor.push(text = replacement, anchor = range, name = name, isReplacement = true)
-        return null
     }
 
     private fun leaveEntity() {
@@ -225,7 +227,7 @@ internal class XmlScanner(
         return startTag()
     }
 
-    private fun doctype(): XmlEvent? {
+    private fun doctype(): XmlEvent {
         val start = cursor.offset
         val range = TextRange.of(start, DOCTYPE.length)
         if (configuration.doctype == XmlDoctype.Refuse) {

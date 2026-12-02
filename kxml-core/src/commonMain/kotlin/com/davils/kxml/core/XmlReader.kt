@@ -54,7 +54,11 @@ public class XmlReader internal constructor(
     @OptIn(DavilsInternal::class)
     public val diagnostics: List<XmlDiagnostic>
         get() {
-            val found = decoding + scanner?.warnings.orEmpty() + listOfNotNull(failure)
+            val found = buildList {
+                addAll(decoding)
+                addAll(scanner?.warnings.orEmpty())
+                addAll(listOfNotNull(failure))
+            }
             return found.immutableList()
         }
 

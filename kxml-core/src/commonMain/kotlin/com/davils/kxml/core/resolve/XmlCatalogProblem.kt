@@ -26,30 +26,17 @@ import com.davils.kore.core.text.SafeText
  *
  * The [uri] comes from a catalog or the caller and is input. An instance is immutable.
  *
+ * @property uri the URI of the catalog file.
+ * @property kind what went wrong.
+ * @property detail what went wrong in words, such as `misses the attribute uri`; it names elements and attributes,
+ * never values.
  * @since 1.0.0
  */
-public class XmlCatalogProblem internal constructor(uri: String, kind: XmlCatalogProblemKind, detail: String) {
-    /**
-     * The URI of the catalog file.
-     *
-     * @since 1.0.0
-     */
-    public val uri: String = uri
-
-    /**
-     * What went wrong.
-     *
-     * @since 1.0.0
-     */
-    public val kind: XmlCatalogProblemKind = kind
-
-    /**
-     * What went wrong in words, such as `misses the attribute uri`; it names elements and attributes, never values.
-     *
-     * @since 1.0.0
-     */
-    public val detail: String = detail
-
+public class XmlCatalogProblem internal constructor(
+    public val uri: String,
+    public val kind: XmlCatalogProblemKind,
+    public val detail: String,
+) {
     private val values: List<Any> get() = listOf(uri, kind, detail)
 
     /**

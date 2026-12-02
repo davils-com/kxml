@@ -67,7 +67,7 @@ public class XmlSyntaxNode internal constructor(
      */
     public val tokens: Sequence<XmlSyntaxToken>
         get() = sequence {
-            val pending = ArrayList<XmlSyntaxElement>(children.asReversed())
+            val pending = ArrayList(children.asReversed())
             while (pending.isNotEmpty()) {
                 val element = pending.removeAt(pending.lastIndex)
                 if (element is XmlSyntaxToken) yield(element)
@@ -85,7 +85,7 @@ public class XmlSyntaxNode internal constructor(
      */
     public val descendants: Sequence<XmlSyntaxNode>
         get() = sequence {
-            val pending = ArrayList<XmlSyntaxNode>(childNodes.asReversed())
+            val pending = ArrayList(childNodes.asReversed())
             while (pending.isNotEmpty()) {
                 val node = pending.removeAt(pending.lastIndex)
                 yield(node)

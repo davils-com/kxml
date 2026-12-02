@@ -24,7 +24,7 @@ private const val PUBLIC_ID_URN: String = "urn:publicid:"
 private const val SPACE: Char = ' '
 private const val WHITESPACE: String = " \t\r\n"
 private const val ESCAPED_ASCII: String = "\"<>\\^`{|}"
-private const val LAST_CONTROL: Int = 0x20
+private const val FIRST_PRINTABLE: Int = 0x21
 private const val DELETE: Int = 0x7F
 private const val HEX_DIGITS: String = "0123456789ABCDEF"
 private const val NIBBLE: Int = 4
@@ -86,7 +86,8 @@ internal fun unwrappedPublicIdUrn(urn: String): String {
 }
 
 private fun appendNormalized(normalized: StringBuilder, codePoint: Int) {
-    val isEscaped = codePoint <= LAST_CONTROL || codePoint >= DELETE || codePoint.toChar() in ESCAPED_ASCII
+    val isPrintable = codePoint in FIRST_PRINTABLE..<DELETE
+    val isEscaped = !isPrintable || codePoint.toChar() in ESCAPED_ASCII
     if (!isEscaped) {
         normalized.append(codePoint.toChar())
         return

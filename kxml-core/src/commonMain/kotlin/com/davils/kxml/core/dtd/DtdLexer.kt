@@ -31,7 +31,7 @@ import com.davils.kxml.core.syntax.XmlSyntaxKind
 private const val DOUBLE_QUOTE: Char = '"'
 private const val SINGLE_QUOTE: Char = '\''
 private const val LETTERS: String = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-private const val PUBLIC_ID_CHARACTERS: String = " \r\n0123456789-'()+,./:=?;!*#@\$_%$LETTERS"
+private const val PUBLIC_ID_CHARACTERS: String = $$" \r\n0123456789-'()+,./:=?;!*#@$_%$$LETTERS"
 
 internal class DtdLexer(
     val cursor: Cursor,

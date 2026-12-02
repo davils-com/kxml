@@ -55,16 +55,10 @@ public sealed interface XmlEditResult {
     /**
      * The edit was refused and nothing changed.
      *
+     * @property reason why the edit was refused.
      * @since 1.0.0
      */
-    public class Refused internal constructor(reason: XmlEditRefusal) : XmlEditResult {
-        /**
-         * Why the edit was refused.
-         *
-         * @since 1.0.0
-         */
-        public val reason: XmlEditRefusal = reason
-
+    public class Refused internal constructor(public val reason: XmlEditRefusal) : XmlEditResult {
         /**
          * Returns the reason, such as `Refused(UndeclaredPrefix)`.
          *

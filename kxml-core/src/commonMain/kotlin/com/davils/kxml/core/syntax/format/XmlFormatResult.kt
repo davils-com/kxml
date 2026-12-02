@@ -57,16 +57,10 @@ public sealed interface XmlFormatResult {
     /**
      * The tree was not formatted.
      *
+     * @property reason why the tree was not formatted.
      * @since 1.0.0
      */
-    public class Refused internal constructor(reason: XmlFormatRefusal) : XmlFormatResult {
-        /**
-         * Why the tree was not formatted.
-         *
-         * @since 1.0.0
-         */
-        public val reason: XmlFormatRefusal = reason
-
+    public class Refused internal constructor(public val reason: XmlFormatRefusal) : XmlFormatResult {
         /**
          * Compares the reason.
          *

@@ -46,6 +46,7 @@ public class XmlSource private constructor(
      *
      * @since 1.0.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val name: String? = name
 
     /**
@@ -55,6 +56,7 @@ public class XmlSource private constructor(
      *
      * @since 1.0.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val uri: String? = uri
 
     internal val length: Int get() = text?.length ?: bytes.size

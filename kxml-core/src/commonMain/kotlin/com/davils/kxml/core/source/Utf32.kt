@@ -46,7 +46,8 @@ internal object Utf32 {
     private fun codePointAt(bytes: ByteArray, offset: Int, isBigEndian: Boolean): Int {
         var codePoint = 0
         repeat(UNIT_SIZE) { position ->
-            val index = offset + (position.takeIf { isBigEndian } ?: UNIT_SIZE - 1 - position)
+            val littleEndianPosition = UNIT_SIZE - 1 - position
+            val index = offset + (position.takeIf { isBigEndian } ?: littleEndianPosition)
             codePoint = codePoint shl BYTE_BITS or (bytes[index].toInt() and BYTE_MASK)
         }
         return codePoint

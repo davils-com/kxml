@@ -30,51 +30,21 @@ private const val NONE: String = "none"
  * Every value comes from the document or from the [uri][com.davils.kxml.core.source.XmlSource.uri] of a source and
  * is input: a resolver must not hand it to a file system or a network client unchecked. An instance is immutable.
  *
+ * @property kind what the resource is to the document.
+ * @property name the name of the entity, without `&` or `%`, or `null` for the external subset.
+ * @property publicId the public identifier, normalized as section 4.2.2 of XML 1.0 describes it, or `null`.
+ * @property systemId the system identifier as the declaration writes it, which may be relative to [baseUri].
+ * @property baseUri the URI of the resource that declares the reference, the document or another external resource,
+ * or `null` when that resource has none.
  * @since 1.0.0
  */
 public class XmlResourceRequest internal constructor(
-    kind: XmlResourceKind,
-    name: String?,
-    publicId: String?,
-    systemId: String,
-    baseUri: String?,
+    public val kind: XmlResourceKind,
+    public val name: String?,
+    public val publicId: String?,
+    public val systemId: String,
+    public val baseUri: String?,
 ) {
-    /**
-     * What the resource is to the document.
-     *
-     * @since 1.0.0
-     */
-    public val kind: XmlResourceKind = kind
-
-    /**
-     * The name of the entity, without `&` or `%`, or `null` for the external subset.
-     *
-     * @since 1.0.0
-     */
-    public val name: String? = name
-
-    /**
-     * The public identifier, normalized as section 4.2.2 of XML 1.0 describes it, or `null`.
-     *
-     * @since 1.0.0
-     */
-    public val publicId: String? = publicId
-
-    /**
-     * The system identifier as the declaration writes it, which may be relative to [baseUri].
-     *
-     * @since 1.0.0
-     */
-    public val systemId: String = systemId
-
-    /**
-     * The URI of the resource that declares the reference, the document or another external resource, or `null` when
-     * that resource has none.
-     *
-     * @since 1.0.0
-     */
-    public val baseUri: String? = baseUri
-
     /**
      * The system identifier made absolute: escaped as section 4.2.2 of XML 1.0 describes it, which writes every
      * character outside printable ASCII and every space as `%HH` of its UTF-8 bytes, and resolved against [baseUri] by
