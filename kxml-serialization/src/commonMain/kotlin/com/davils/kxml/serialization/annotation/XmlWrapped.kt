@@ -16,7 +16,6 @@
 
 package com.davils.kxml.serialization.annotation
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
 /**
@@ -27,7 +26,6 @@ import kotlinx.serialization.SerialInfo
  * @property item the local name of the element of each item.
  * @since 1.0.0
  */
-@OptIn(ExperimentalSerializationApi::class)
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 public annotation class XmlWrapped(val item: String)

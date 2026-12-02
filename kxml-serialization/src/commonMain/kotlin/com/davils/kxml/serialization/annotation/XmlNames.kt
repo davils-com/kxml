@@ -16,7 +16,6 @@
 
 package com.davils.kxml.serialization.annotation
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
 /**
@@ -25,7 +24,6 @@ import kotlinx.serialization.SerialInfo
  * @property names the local names that are accepted besides the serial name.
  * @since 1.0.0
  */
-@OptIn(ExperimentalSerializationApi::class)
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 public annotation class XmlNames(vararg val names: String)

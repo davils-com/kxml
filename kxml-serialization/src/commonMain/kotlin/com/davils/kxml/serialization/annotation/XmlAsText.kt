@@ -16,7 +16,6 @@
 
 package com.davils.kxml.serialization.annotation
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
 /**
@@ -26,7 +25,6 @@ import kotlinx.serialization.SerialInfo
  *
  * @since 1.0.0
  */
-@OptIn(ExperimentalSerializationApi::class)
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 public annotation class XmlAsText

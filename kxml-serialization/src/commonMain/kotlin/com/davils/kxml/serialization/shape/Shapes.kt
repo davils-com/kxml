@@ -24,7 +24,6 @@ import com.davils.kxml.serialization.annotation.XmlEntry
 import com.davils.kxml.serialization.annotation.XmlNames
 import com.davils.kxml.serialization.annotation.XmlNamespace
 import com.davils.kxml.serialization.annotation.XmlWrapped
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.builtins.ByteArraySerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -37,7 +36,6 @@ private val binary: SerialDescriptor = ByteArraySerializer().descriptor
 
 private inline fun <reified A : Annotation> List<Annotation>.firstOfType(): A? = filterIsInstance<A>().firstOrNull()
 
-@OptIn(ExperimentalSerializationApi::class)
 internal class Shapes(private val configuration: XmlFormatConfiguration) {
     private val cache = HashMap<SerialDescriptor, List<PropertyShape>>()
 

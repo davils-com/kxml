@@ -193,7 +193,12 @@ public class XmlFormat internal constructor(public val configuration: XmlFormatC
             val value = context.root(deserializer, root)
             outcome(value, earlier + context.problems)
         } catch (failure: DecodeFailure) {
-            XmlDecoding.Failed(earlier + context.problems + failure.diagnostic)
+            val problems = buildList {
+                addAll(earlier)
+                addAll(context.problems)
+                add(failure.diagnostic)
+            }
+            XmlDecoding.Failed(problems)
         }
     }
 

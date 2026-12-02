@@ -16,7 +16,6 @@
 
 package com.davils.kxml.serialization.annotation
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
 /**
@@ -28,7 +27,6 @@ import kotlinx.serialization.SerialInfo
  * @property value the local name of the value element; [DEFAULT_VALUE] by default.
  * @since 1.0.0
  */
-@OptIn(ExperimentalSerializationApi::class)
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 public annotation class XmlEntry(val key: String = DEFAULT_KEY, val value: String = DEFAULT_VALUE) {

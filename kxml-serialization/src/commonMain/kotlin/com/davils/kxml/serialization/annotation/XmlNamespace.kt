@@ -16,7 +16,6 @@
 
 package com.davils.kxml.serialization.annotation
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
 /**
@@ -30,7 +29,6 @@ import kotlinx.serialization.SerialInfo
  * @property prefix the prefix the writer uses, or empty for the default namespace.
  * @since 1.0.0
  */
-@OptIn(ExperimentalSerializationApi::class)
 @SerialInfo
 @Target(AnnotationTarget.CLASS, AnnotationTarget.PROPERTY)
 public annotation class XmlNamespace(val uri: String, val prefix: String = "")
