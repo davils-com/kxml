@@ -4,8 +4,10 @@ kreate = "5.6.3"
 kore = "2.5.2"
 serialization = "1.13.0"
 
-# classpath patches to fix vulnerabilities
+# classpath patches to fix vulnerabilities, read by kxml.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
 tooling-jackson = "2.23.0"
+#noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
 
 [libraries]
@@ -13,8 +15,9 @@ tooling-bouncycastle = "1.87"
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 
-# serialization
+# serialization, the JSON format read by kxml.testing through findLibrary
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+#noinspection UnusedVersionCatalogEntry
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 
 # actual plugins, but needed as dependencies in build-logic
