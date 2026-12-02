@@ -32,7 +32,7 @@ private val pieces: List<String> = listOf(
 private val openings: Set<Int> = setOf(0, 7, 10, 12, 13)
 
 internal val documents: Arb<String> =
-    Arb.bind(Arb.list(Arb.int(0..<pieces.size), 0..MOST_STEPS), Arb.int(0..2)) { codes, version ->
+    Arb.bind(Arb.list(Arb.int(pieces.indices), 0..MOST_STEPS), Arb.int(0..2)) { codes, version ->
         documentOf(codes, version)
     }
 
@@ -47,7 +47,7 @@ private fun documentOf(codes: List<Int>, version: Int): String {
     val body = StringBuilder()
     codes.forEach { code -> step(code, open, body) }
     while (open.isNotEmpty()) body.close(open.removeLast())
-    val declaration = listOf("", "<?xml version='1.0'?>", """<?xml version="1.1"?>""" + NEWLINE)[version]
+    val declaration = listOf("", "<?xml version='1.0'?>", """<?xml version="1.1"?>$NEWLINE""")[version]
     return "$declaration<r xmlns:p='urn:p'>$body</r>"
 }
 

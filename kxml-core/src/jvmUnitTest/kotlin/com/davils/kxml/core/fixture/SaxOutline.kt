@@ -25,6 +25,7 @@ import javax.xml.parsers.SAXParserFactory
 
 internal const val REFUSED: String = "refused"
 
+@Suppress("HttpUrlsUsage")
 private const val DISALLOW_DOCTYPE: String = "http://apache.org/xml/features/disallow-doctype-decl"
 
 internal class SaxOutline : DefaultHandler() {

@@ -148,6 +148,7 @@ class XmlCatalogTest : FunSpec({
         }
 
         test("reads a catalog with the document type declaration of the specification without loading the DTD") {
+            @Suppress("HttpUrlsUsage")
             val doctype = "<!DOCTYPE catalog PUBLIC '-//OASIS//DTD XML Catalogs V1.1//EN' " +
                 "'http://www.oasis-open.org/committees/entity/release/1.1/catalog.dtd'>"
             val loader = MapLoader(ROOT to doctype + catalog(system(systemId = "a", uri = A_DTD)))

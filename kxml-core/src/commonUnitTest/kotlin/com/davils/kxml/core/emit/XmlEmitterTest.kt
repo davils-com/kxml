@@ -38,6 +38,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 
+@Suppress("HttpUrlsUsage")
 private const val S3: String = "http://s3.amazonaws.com/doc/2006-03-01/"
 private const val OTHER: String = "urn:other"
 private const val WIDE: Int = 4

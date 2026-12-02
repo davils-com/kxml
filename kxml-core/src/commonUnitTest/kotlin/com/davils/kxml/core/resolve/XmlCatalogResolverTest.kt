@@ -52,8 +52,8 @@ private fun parsed(resolver: XmlResolver, text: String): XmlParseResult {
     return reader.parse(XmlSource.of(text, uri = DOCUMENT))
 }
 
-private fun refusal(resolver: XmlResolver, text: String): XmlDiagnosticCode {
-    val failed = parsed(resolver, text).shouldBeInstanceOf<XmlParseResult.Failed>()
+private fun refusal(resolver: XmlResolver): XmlDiagnosticCode {
+    val failed = parsed(resolver, WITH_LOCAL_SUBSET).shouldBeInstanceOf<XmlParseResult.Failed>()
     return failed.diagnostics.last().code
 }
 
@@ -94,14 +94,14 @@ class XmlCatalogResolverTest : FunSpec({
 
             parsed(resolverOf(loader, fallback), WITH_LOCAL_SUBSET).shouldBeInstanceOf<XmlParseResult.Parsed>()
             fallback.requests.map(XmlResourceRequest::systemId) shouldContainExactly listOf(LOCAL)
-            refusal(resolverOf(loader), WITH_LOCAL_SUBSET) shouldBe XmlDiagnosticCode.UnresolvedEntity
+            refusal(resolverOf(loader)) shouldBe XmlDiagnosticCode.UnresolvedEntity
         }
 
         test("refuses what the catalog maps but the loader refuses, without asking the fallback") {
             val loader = MapLoader(ROOT to catalog(system(systemId = LOCAL, uri = "missing.dtd")))
             val fallback = RecordingResolver(LOCAL to "")
 
-            refusal(resolverOf(loader, fallback), WITH_LOCAL_SUBSET) shouldBe XmlDiagnosticCode.UnresolvedEntity
+            refusal(resolverOf(loader, fallback)) shouldBe XmlDiagnosticCode.UnresolvedEntity
             fallback.requests.shouldBeEmpty()
         }
 
@@ -115,7 +115,7 @@ class XmlCatalogResolverTest : FunSpec({
 
             val resolver = XmlCatalogResolver(catalog = catalog, loader = loader, fallback = fallback)
 
-            refusal(resolver, WITH_LOCAL_SUBSET) shouldBe XmlDiagnosticCode.UnresolvedEntity
+            refusal(resolver) shouldBe XmlDiagnosticCode.UnresolvedEntity
             fallback.requests.shouldBeEmpty()
         }
 

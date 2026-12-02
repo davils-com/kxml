@@ -29,8 +29,8 @@ private const val COLLIDING_PIECES: Int = 6
 
 private fun name(text: String): GreenToken = GreenToken(XmlSyntaxKind.NAME, text)
 
-private fun collidingTexts(pieces: Int): List<String> =
-    (1..pieces).fold(listOf("")) { texts, _ -> texts.flatMap { text -> listOf("${text}Aa", "${text}BB") } }
+private fun collidingTexts(): List<String> =
+    (1..COLLIDING_PIECES).fold(listOf("")) { texts, _ -> texts.flatMap { text -> listOf("${text}Aa", "${text}BB") } }
 
 class GreenTest : FunSpec({
     context("green elements") {
@@ -68,7 +68,7 @@ class GreenTest : FunSpec({
 
         test("keeps tokens it cannot place after a few probes uninterned") {
             val table = TokenTable()
-            val colliding = collidingTexts(COLLIDING_PIECES).map(::name)
+            val colliding = collidingTexts().map(::name)
             val interned = colliding.map(table::intern)
 
             interned.zip(colliding).all { (kept, given) -> kept === given } shouldBe true

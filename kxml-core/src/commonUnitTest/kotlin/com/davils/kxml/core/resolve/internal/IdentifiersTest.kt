@@ -39,7 +39,7 @@ class IdentifiersTest : FunSpec({
 
     context("normalizedSystemId") {
         test("escapes the characters of section 6.3 as uppercase UTF-8 octets and keeps percent and number signs") {
-            normalizedSystemId("""a b"<>\^`{|}""" + DELETE_AND_NUL) shouldBe "a%20b%22%3C%3E%5C%5E%60%7B%7C%7D%7F%00"
+            normalizedSystemId("""a b"<>\^`{|}$DELETE_AND_NUL""") shouldBe "a%20b%22%3C%3E%5C%5E%60%7B%7C%7D%7F%00"
             normalizedSystemId(UMLAUT + EURO + GRINNING_FACE) shouldBe "%C3%A4%E2%82%AC%F0%9F%98%80"
             normalizedSystemId("a%2F#f[1]~") shouldBe "a%2F#f[1]~"
         }

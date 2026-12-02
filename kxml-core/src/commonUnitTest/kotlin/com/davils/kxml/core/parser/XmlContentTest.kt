@@ -35,6 +35,7 @@ import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 
+@Suppress("HttpUrlsUsage")
 private const val S3: String = "http://s3.amazonaws.com/doc/2006-03-01/"
 private const val GRINNING: String = "😀"
 private const val ROOT_END: Int = 15

@@ -75,8 +75,8 @@ class XmlValuesTest : FunSpec({
 
     context("documents") {
         test("are equal by root, declaration, prolog and epilog") {
-            val document = documentAround(root)
-            val same = documentAround(root)
+            val document = documentAroundRoot()
+            val same = documentAroundRoot()
 
             document shouldBe same
             document.hashCode() shouldBe same.hashCode()
@@ -114,8 +114,8 @@ class XmlValuesTest : FunSpec({
     }
 })
 
-private fun documentAround(element: XmlNode.Element): XmlDocument = XmlDocument(
-    root = element,
+private fun documentAroundRoot(): XmlDocument = XmlDocument(
+    root = root,
     declaration = XmlDeclaration.Default,
     prolog = listOf(xmlComment("p")),
     epilog = listOf(xmlComment("e")),
