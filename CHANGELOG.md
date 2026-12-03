@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.3 - 2026-12-03
+
+### Changed
+
+- **kxml builds on Kore 3.0.0.** Kore 3.0.0 removes `contained`, which kxml never called; nothing kxml reads, writes
+  or refuses changes. An application that moves to Kore 3.0.0 can keep kxml 1.0.3 on the JVM and on Wasm.
+- **The entries of the version catalog are grouped and commented** after the layout of Kore.
+
 ## 1.0.2 - 2026-12-02
 
 ### Changed
