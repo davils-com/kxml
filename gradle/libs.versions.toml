@@ -1,7 +1,12 @@
 [versions]
+# build
 kotlin = "2.4.21"
 kreate = "5.6.3"
-kore = "2.5.2"
+
+# davils
+kore = "3.0.0"
+
+# kotlinx
 serialization = "1.13.0"
 
 # classpath patches to fix vulnerabilities, read by kxml.tool-classpaths through findVersion
@@ -11,8 +16,9 @@ tooling-jackson = "2.23.0"
 tooling-bouncycastle = "1.87"
 
 [libraries]
-# kore
+# kore: the foundation; kore-testing is added to every test suite by kxml.testing through findLibrary
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+#noinspection UnusedVersionCatalogEntry
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 
 # serialization, the JSON format read by kxml.testing through findLibrary
