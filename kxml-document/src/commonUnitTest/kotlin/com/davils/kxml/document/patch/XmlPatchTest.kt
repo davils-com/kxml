@@ -25,23 +25,23 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 
-private val sample: String = """
+private const val SAMPLE: String = """
     |<doc>
     |  <note>This is a sample document</note>
     |</doc>
 """.trimMargin()
 private const val CHILD_ELEMENT: String = """<foo id="ert4773">This is a new child</foo>"""
-private val withChild: String = """
+private const val WITH_CHILD: String = """
     |<doc>
     |  <note>This is a sample document</note>
     |$CHILD_ELEMENT</doc>
 """.trimMargin()
-private val foo: String = """
+private const val FOO: String = """
     |<doc>
     |  <foo a="1">This is a sample document</foo>
     |</doc>
 """.trimMargin()
-private val fooWithoutText: String = """
+private const val FOO_WITHOUT_TEXT: String = """
     |<doc>
     |  <foo a="1"/>
     |</doc>
@@ -70,29 +70,29 @@ private fun flatDocument(size: Int): String = "<r xmlns:q='urn:q'>" + "<a q:x='1
 class XmlPatchTest : FunSpec({
     context("the additions of appendix A of RFC 5261") {
         test("add an element, an attribute, a namespace and a comment") {
-            shouldPatch(target = sample, operations = """<add sel="doc">$CHILD_ELEMENT</add>""", expected = withChild)
+            shouldPatch(target = SAMPLE, operations = """<add sel="doc">$CHILD_ELEMENT</add>""", expected = WITH_CHILD)
             shouldPatch(
-                target = withChild,
+                target = WITH_CHILD,
                 operations = """<add sel="doc/foo[@id='ert4773']" type="@user">Bob</add>""",
-                expected = withChild.replace(oldValue = """id="ert4773"""", newValue = """id="ert4773" user="Bob""""),
+                expected = WITH_CHILD.replace(oldValue = """id="ert4773"""", newValue = """id="ert4773" user="Bob""""),
             )
             shouldPatch(
-                target = withChild,
+                target = WITH_CHILD,
                 operations = """<add sel="doc" type="namespace::pref">urn:ns:xxx</add>""",
-                expected = withChild.replace(oldValue = "<doc>", newValue = """<doc xmlns:pref="urn:ns:xxx">"""),
+                expected = WITH_CHILD.replace(oldValue = "<doc>", newValue = """<doc xmlns:pref="urn:ns:xxx">"""),
             )
             shouldPatch(
-                target = withChild,
+                target = WITH_CHILD,
                 operations = """<add sel="doc/foo[@id='ert4773']" pos="before"><!-- comment --></add>""",
-                expected = withChild.replace(oldValue = "<foo", newValue = "<!-- comment --><foo"),
+                expected = WITH_CHILD.replace(oldValue = "<foo", newValue = "<!-- comment --><foo"),
             )
         }
 
         test("add several nodes and join adjacent text") {
             shouldPatch(
-                target = sample,
+                target = SAMPLE,
                 operations = "<add sel='doc'>\n  $CHILD_ELEMENT</add>",
-                expected = sample.replace(oldValue = "</doc>", newValue = "\n  $CHILD_ELEMENT</doc>"),
+                expected = SAMPLE.replace(oldValue = "</doc>", newValue = "\n  $CHILD_ELEMENT</doc>"),
             )
             shouldPatch(
                 target = "<doc><a/>x</doc>",
@@ -110,7 +110,7 @@ class XmlPatchTest : FunSpec({
     context("the replacements of appendix A of RFC 5261") {
         test("replace an element and an attribute") {
             shouldPatch(
-                target = foo,
+                target = FOO,
                 operations = """<replace sel="doc/foo[@a='1']"><bar a="2"/></replace>""",
                 expected = "<doc>\n  <bar a='2'/>\n</doc>",
             )
@@ -147,19 +147,19 @@ class XmlPatchTest : FunSpec({
                 expected = "<doc><?test bar='foobar'?></doc>",
             )
             shouldPatch(
-                target = foo,
+                target = FOO,
                 operations = "<replace sel='doc/foo/text()[1]'>new text</replace>",
-                expected = foo.replace(oldValue = SAMPLE_TEXT, newValue = "new text"),
+                expected = FOO.replace(oldValue = SAMPLE_TEXT, newValue = "new text"),
             )
-            shouldPatch(target = foo, operations = "<replace sel='doc/foo/text()[1]'/>", expected = fooWithoutText)
+            shouldPatch(target = FOO, operations = "<replace sel='doc/foo/text()[1]'/>", expected = FOO_WITHOUT_TEXT)
         }
     }
 
     context("the removals of appendix A of RFC 5261") {
         test("remove an element with the white space around it") {
-            shouldPatch(target = foo, operations = "<remove sel='doc/foo' ws='after'/>", expected = "<doc>\n  </doc>")
-            shouldPatch(target = foo, operations = "<remove sel='doc/foo' ws='both'/>", expected = "<doc></doc>")
-            shouldPatch(target = foo, operations = "<remove sel='doc/foo' ws='before'/>", expected = "<doc>\n</doc>")
+            shouldPatch(target = FOO, operations = "<remove sel='doc/foo' ws='after'/>", expected = "<doc>\n  </doc>")
+            shouldPatch(target = FOO, operations = "<remove sel='doc/foo' ws='both'/>", expected = "<doc></doc>")
+            shouldPatch(target = FOO, operations = "<remove sel='doc/foo' ws='before'/>", expected = "<doc>\n</doc>")
             shouldPatch(
                 target = "<doc><a/>x<b/>y</doc>",
                 operations = "<remove sel='doc/b'/>",
@@ -184,7 +184,7 @@ class XmlPatchTest : FunSpec({
                 operations = """<remove sel='doc/processing-instruction("test")'/>""",
                 expected = "<doc><foo/></doc>",
             )
-            shouldPatch(target = foo, operations = "<remove sel='doc/foo/text()[1]'/>", expected = fooWithoutText)
+            shouldPatch(target = FOO, operations = "<remove sel='doc/foo/text()[1]'/>", expected = FOO_WITHOUT_TEXT)
         }
     }
 

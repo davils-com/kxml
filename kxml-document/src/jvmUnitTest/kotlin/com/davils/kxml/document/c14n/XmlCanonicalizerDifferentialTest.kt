@@ -36,7 +36,7 @@ private const val CASES: Int = 300
 private const val MOST_LEAVES: Int = 4
 private const val MOST_CHILDREN: Int = 6
 
-private val outside: String = """
+private const val OUTSIDE: String = """
     |<?xml version="1.0"?>
     |<?xml-stylesheet   href="doc.xsl"
     |   type="text/xsl"   ?>
@@ -46,7 +46,7 @@ private val outside: String = """
     |<!-- Comment 3 -->
 """.trimMargin()
 
-private val whitespace: String = """
+private const val WHITESPACE: String = """
     |<doc>
     |   <clean>   </clean>
     |   <dirty>   A   B   </dirty>
@@ -62,8 +62,8 @@ private val whitespace: String = """
 
 @Suppress("HttpUrlsUsage")
 private val documents: List<String> = listOf(
-    outside,
-    whitespace,
+    OUTSIDE,
+    WHITESPACE,
     """<doc xmlns:b="http://www.ietf.org" xmlns:a="http://www.w3.org" xmlns="http://example.org"><e1/>""" +
         """<e2 xmlns:b="http://www.ietf.org" b:attr="sorted" attr2="all" a:attr="out" attr="I'm"></e2>""" +
         """<e3 xmlns=""><e4 xmlns=""/><e5 xmlns="http://example.org" xmlns:c="http://www.ietf.org"/></e3></doc>""",

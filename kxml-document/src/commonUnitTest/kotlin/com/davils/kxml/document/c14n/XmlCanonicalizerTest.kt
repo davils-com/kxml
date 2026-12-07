@@ -32,7 +32,7 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 
-private val outside: String = """
+private const val OUTSIDE: String = """
     |<?xml version="1.0"?>
     |<?xml-stylesheet   href="doc.xsl"
     |   type="text/xsl"   ?>
@@ -41,13 +41,13 @@ private val outside: String = """
     |<!-- Comment 2 -->
     |<!-- Comment 3 -->
 """.trimMargin()
-private val outsideCanonical: String = """
+private const val OUTSIDE_CANONICAL: String = """
     |<?xml-stylesheet href="doc.xsl"
     |   type="text/xsl"   ?>
     |<doc>Hello, world!</doc>
     |<?pi-without-data?>
 """.trimMargin()
-private val outsideWithComments: String = """
+private const val OUTSIDE_WITH_COMMENTS: String = """
     |<?xml-stylesheet href="doc.xsl"
     |   type="text/xsl"   ?>
     |<doc>Hello, world!<!-- Comment 1 --></doc>
@@ -127,8 +127,8 @@ private fun subsetParsed(): XmlDocument {
 class XmlCanonicalizerTest : FunSpec({
     context("a whole document") {
         test("loses its declaration and keeps what surrounds the document element on lines of its own") {
-            canonical(outside, XmlCanonicalization.Canonical10) shouldBe outsideCanonical
-            canonical(outside, XmlCanonicalization.Canonical11WithComments) shouldBe outsideWithComments
+            canonical(OUTSIDE, XmlCanonicalization.Canonical10) shouldBe OUTSIDE_CANONICAL
+            canonical(OUTSIDE, XmlCanonicalization.Canonical11WithComments) shouldBe OUTSIDE_WITH_COMMENTS
         }
 
         test("writes start and end tags with sorted declarations and attributes") {

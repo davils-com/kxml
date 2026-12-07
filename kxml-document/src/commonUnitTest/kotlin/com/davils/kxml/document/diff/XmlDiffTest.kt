@@ -47,12 +47,12 @@ private const val IN_PLACE: Int = 8
 private const val DECLARATIONS: Int = 100
 private const val INSERTED: Int = 40
 
-private val pretty: String = """
+private const val PRETTY: String = """
     |<a>
     |  <b/>
     |</a>
 """.trimMargin()
-private val prettier: String = """
+private const val PRETTIER: String = """
     |<a>
     |  <b/>
     |  <c/>
@@ -103,8 +103,8 @@ class XmlDiffTest : FunSpec({
         }
 
         test("inserts and removes children with the white space around them") {
-            shouldTurnInto(old = pretty, new = prettier)
-            shouldTurnInto(old = prettier, new = pretty)
+            shouldTurnInto(old = PRETTY, new = PRETTIER)
+            shouldTurnInto(old = PRETTIER, new = PRETTY)
             shouldTurnInto(old = "<a><b/><c/><d/></a>", new = "<a><x/><c/><y/><z/></a>")
             shouldTurnInto(old = "<a>x<b/>y</a>", new = "<a>xy</a>")
             shouldTurnInto(old = "<a/>", new = "<a><b/>t</a>")
@@ -199,11 +199,10 @@ class XmlDiffTest : FunSpec({
         }
 
         test("grows linearly with the siblings it aligns") {
-            val small = changedPair(DIFF_GROWTH)
-            val large = changedPair(DIFF_GROWTH * GROWTH_FACTOR)
-            val pairs = mapOf(small.first to small.second, large.first to large.second)
+            val pairs = mapOf(changedPair(DIFF_GROWTH), changedPair(DIFF_GROWTH * GROWTH_FACTOR))
+            val sizes = pairs.keys
 
-            shouldGrowLinearly(small = small.first, large = large.first) { key ->
+            shouldGrowLinearly(small = sizes.first(), large = sizes.last()) { key ->
                 val (old, new) = pairs.getValue(key)
                 XmlDiff().diff(old = old, new = new)
             }

@@ -166,11 +166,10 @@ class XmlMergerTest : FunSpec({
 
     context("the work of a merge") {
         test("grows linearly with keyed, unkeyed and deleted elements") {
-            val small = growthLayers(GROWTH_SIZE)
-            val large = growthLayers(GROWTH_SIZE * GROWTH_FACTOR)
-            val layers = mapOf(small.first to small.second, large.first to large.second)
+            val layers = mapOf(growthLayers(GROWTH_SIZE), growthLayers(GROWTH_SIZE * GROWTH_FACTOR))
+            val sizes = layers.keys
 
-            shouldGrowLinearly(small = small.first, large = large.first) { key -> keyed.merge(layers.getValue(key)) }
+            shouldGrowLinearly(small = sizes.first(), large = sizes.last()) { key -> keyed.merge(layers.getValue(key)) }
         }
 
         test("stops at its steps, its paths and layers deeper than a reader accepts") {
