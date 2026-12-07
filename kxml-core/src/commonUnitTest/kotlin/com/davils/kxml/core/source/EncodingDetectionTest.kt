@@ -60,10 +60,11 @@ class EncodingDetectionTest : FunSpec({
     context("the byte order marks and prefixes of Appendix F") {
         knownPrefixes.forEach { (prefix, expected) ->
             test("$prefix is detected as ${expected.first} with a mark of ${expected.second} bytes") {
-                val detection = EncodingDetection.detect(bytesOf(prefix)).shouldBeInstanceOf<Detection.Known>()
+                val detection = EncodingDetection.detect(bytesOf(prefix))
+                val (encoding, markLength) = detection.shouldBeInstanceOf<Detection.Known>()
 
-                detection.encoding shouldBe expected.first
-                detection.markLength shouldBe expected.second
+                encoding shouldBe expected.first
+                markLength shouldBe expected.second
             }
         }
 
