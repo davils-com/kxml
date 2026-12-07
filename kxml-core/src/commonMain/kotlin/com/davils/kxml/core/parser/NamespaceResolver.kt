@@ -113,8 +113,7 @@ internal class NamespaceResolver(private val dialect: Dialect) {
 
     private fun checkDuplicates(attributes: List<Pair<RawAttribute, XmlAttribute>>) {
         val seen = OrderedSet<String>()
-        val duplicate = attributes.firstOrNull { (_, attribute) -> !seen.add(keyOf(attribute.name)) } ?: return
-        val (raw, attribute) = duplicate
+        val (raw, attribute) = attributes.firstOrNull { (_, attribute) -> !seen.add(keyOf(attribute.name)) } ?: return
         failure(
             XmlDiagnosticCode.DuplicateAttribute,
             raw.range,
