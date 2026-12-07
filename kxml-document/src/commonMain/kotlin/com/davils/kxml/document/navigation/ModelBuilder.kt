@@ -67,10 +67,8 @@ internal class ModelBuilder {
             ends[step.node] = kinds.size
             return
         }
-        val open = step as Step.Open
-        val parent = open.parent
-        val index = open.index
-        when (val node = open.node) {
+        val (node, parent, index) = step as Step.Open
+        when (node) {
             is XmlNode.Text -> {
                 text.append(characters = node.value, nodeRange = node.range, owner = parent, index = index)
             }

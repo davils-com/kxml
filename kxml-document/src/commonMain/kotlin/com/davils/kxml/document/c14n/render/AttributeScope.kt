@@ -50,7 +50,7 @@ internal class AttributeScope(
         val rendered = inheritedInto(own, included).takeIf { isImporting } ?: included
         inherited.open()
         val xmlAttributes = own.filter(::isXml)
-        xmlAttributes.forEach { attribute -> inherited.set(key = attribute.name.local, value = attribute.value) }
+        xmlAttributes.forEach { (name, value) -> inherited.set(key = name.local, value = value) }
         chain.addLast(Link(isIncluded = isIncluded, base = own.firstOrNull(::isBase)?.value))
         return rendered.sortedWith(attributeOrder)
     }

@@ -85,17 +85,17 @@ internal class Evaluator(
 
     private fun comparison(comparison: Expression.Comparison, focus: Focus): Value {
         var result = evaluate(comparison.first, focus)
-        comparison.links.forEach { link ->
-            val right = evaluate(link.operand, focus)
-            result = Value.Truth(comparisons.holds(result, link.operator, right))
+        comparison.links.forEach { (operator, operand) ->
+            val right = evaluate(operand, focus)
+            result = Value.Truth(comparisons.holds(result, operator, right))
         }
         return result
     }
 
     private fun arithmetic(arithmetic: Expression.Arithmetic, focus: Focus): Value {
         var result = numberOf(arithmetic.first, focus)
-        arithmetic.links.forEach { link ->
-            result = link.operator.applied(left = result, right = numberOf(link.operand, focus))
+        arithmetic.links.forEach { (operator, operand) ->
+            result = operator.applied(left = result, right = numberOf(operand, focus))
         }
         return Value.Number(result)
     }
