@@ -1,8 +1,9 @@
 # kxml
 
 kxml is the XML library of Davils: a hardened, namespace-aware XML 1.0 and 1.1 reader and writer and a
-kotlinx.serialization format for Kotlin on the JVM and on WebAssembly (`wasmJs`), safe to feed with untrusted documents.
-It is built on [Kore](https://github.com/davils-com/kore) and published under the [Apache License 2.0](LICENSE).
+kotlinx.serialization format for Kotlin on the JVM, on WebAssembly (`wasmJs`) and on Kotlin/Native, safe to feed with
+untrusted documents. It is built on [Kore](https://github.com/davils-com/kore) and published under the
+[Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
@@ -10,8 +11,9 @@ It is built on [Kore](https://github.com/davils-com/kore) and published under th
 | `kxml-serialization` | `com.davils:kxml-serialization` | A kotlinx.serialization format for XML |
 | `kxml-document` | `com.davils:kxml-document` | Tools for whole documents on top of `kxml-core` |
 
-All modules are Kotlin Multiplatform libraries with a `jvm` and a `wasmJs` target, like Kore 2.0. The JVM target
-requires JDK 25; the Wasm target runs in the browser and under Node.js. kxml is written for Kotlin 2.4 or newer.
+All modules are Kotlin Multiplatform libraries with the targets `jvm`, `wasmJs`, `linuxX64`, `macosArm64` and
+`mingwX64`, like Kore 3.3. The JVM target requires JDK 25; the Wasm target runs in the browser and under Node.js.
+kxml is written for Kotlin 2.4 or newer.
 `kxml-core` depends on `kore-core`; `kxml-serialization` adds `kotlinx-serialization-core`, and `kxml-document` depends
 on `kxml-core` alone. On the JVM they are named Java modules, `com.davils.kxml.core`, `com.davils.kxml.serialization`
 and `com.davils.kxml.document`.

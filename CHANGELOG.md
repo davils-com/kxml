@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **kxml runs on Kotlin/Native.** Every module is published for `linuxX64`, `macosArm64` and `mingwX64` beside `jvm`
+  and `wasmJs`, with the same API and behaviour as on the other targets. The parts that exist on the JVM only, the
+  directory loader and the directory catalogs of `kxml-core`, stay there.
+
+### Changed
+
+- **kxml builds on Kore 3.3.0, Kreate 5.9.0 and Kotlin 2.5.0.** Kore 3.3.0 brings the native targets kxml needs; the
+  Kotlin/Native toolchain is resolved and verified by Kreate, and Node.js gets 4 GiB of heap for the Wasm tests. kxml
+  is still compiled against the API of Kotlin 2.4.
+
 ## 1.0.3 - 2026-12-03
 
 ### Changed

@@ -2,8 +2,8 @@
 
 Binding rules for every agent and every person working in this repository. kxml is the XML library of Davils: a
 hardened, namespace-aware XML 1.0 and 1.1 reader and writer and a kotlinx.serialization format on top of it, for Kotlin
-on the JVM and on WebAssembly (`wasmJs`). It is built on [Kore](https://github.com/davils-com/kore), follows the rules
-of Kore and is published under the Apache License 2.0, with security first.
+on the JVM, on WebAssembly (`wasmJs`) and on Kotlin/Native. It is built on [Kore](https://github.com/davils-com/kore),
+follows the rules of Kore and is published under the Apache License 2.0, with security first.
 
 ## Repository
 
@@ -27,14 +27,17 @@ both of Kore.
 
 ## Targets
 
-Every module is a Kotlin Multiplatform library with two targets, `jvm` and `wasmJs`, like Kore 2.0. The Wasm tests run
-under Node.js; the published klib runs in the browser as well.
+Every module is a Kotlin Multiplatform library with the targets `jvm`, `wasmJs`, `linuxX64`, `macosArm64` and
+`mingwX64`, all declared in `kxml.platform`, like Kore 3.3. The Wasm tests run under Node.js; the published klib runs in
+the browser as well. Every host compiles the klibs of all three native targets, but the tests of a native target run
+only on a host of its operating system. The Kotlin/Native toolchain is resolved, verified and installed by Kreate
+through `kreateSettings.nativeToolchainRepository`; the compiler never downloads anything itself.
 
 - Code lives in `src/commonMain/kotlin` unless it needs the JVM. What only the JVM can offer lives in
   `src/jvmMain/kotlin`; a member of a common class that needs a JDK type becomes an extension function there.
-- A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt` and
-  `<Role>.wasmJs.kt`, and a parity test proves that both targets give the same result. kxml declares no `expect` or
-  `actual` class: they are a Beta language feature.
+- A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt`,
+  `<Role>.wasmJs.kt` and `<Role>.native.kt` in `src/nativeMain/kotlin`, and a parity test proves that every target
+  gives the same result. kxml declares no `expect` or `actual` class: they are a Beta language feature.
 - JavaScript interop is written with `js("...")` or `@JsFun` in `src/wasmJsMain/kotlin` only, behind a file-level
   `@file:OptIn(ExperimentalWasmJsInterop::class)`.
 - Text is walked by code point with the internal helpers of `CodePoints.kt`, never with `Character`, `String.format`
