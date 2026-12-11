@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pipeline never uses one.
 - **The pipeline checks `develop` on macOS as well**, the only host whose tests reach the `macosArm64` target, and a
   release publishes the klibs of every native target beside the JVM and Wasm artifacts.
+- **The test binary of `mingwX64` reserves 8 MiB of stack**, as Linux and macOS give their main thread. An XPath
+  expression at the hard ceiling of its nesting takes up to 3 MiB of stack in a debug binary of Kotlin/Native, more
+  than Windows reserves for the main thread of an executable; an optimised binary stays below 768 KiB for every
+  depth test of kxml.
 
 ## 1.0.3 - 2026-12-03
 
