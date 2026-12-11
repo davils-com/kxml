@@ -6,8 +6,8 @@ Security fixes are released for the latest minor version of the current major re
 
 | Version | Supported |
 |---------|-----------|
-| 1.0.x   | Yes       |
-| < 1.0   | No        |
+| 1.1.x   | Yes       |
+| < 1.1   | No        |
 
 ## Reporting a Vulnerability
 
@@ -123,7 +123,7 @@ kxml does for Kore. A release also carries a signed build provenance attestation
 built it:
 
 ```bash
-gh attestation verify kxml-core-1.0.3.jar --repo davils-com/kxml --signer-repo davils-com/kotlin-workflow
+gh attestation verify kxml-core-1.1.0.jar --repo davils-com/kxml --signer-repo davils-com/kotlin-workflow
 ```
 
 Snapshots in `https://repo.davils.com/snapshots` are neither signed nor attested and are not meant for production.

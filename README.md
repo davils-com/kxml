@@ -38,7 +38,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.davils:kxml-serialization:1.0.3")
+    implementation("com.davils:kxml-serialization:1.1.0")
 }
 ```
 
