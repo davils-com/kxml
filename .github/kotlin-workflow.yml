@@ -25,7 +25,10 @@ check:
   reproducible:
     clean-tasks: [":kxml-core:clean", ":kxml-serialization:clean", ":kxml-document:clean"]
     tasks: [":kxml-core:jvmJar", ":kxml-serialization:jvmJar", ":kxml-document:jvmJar"]
-    artifacts: ["kxml-core/build/libs/*.jar", "kxml-serialization/build/libs/*.jar", "kxml-document/build/libs/*.jar"]
+    artifacts:
+      - "kxml-core/build/libs/*.jar"
+      - "kxml-serialization/build/libs/*.jar"
+      - "kxml-document/build/libs/*.jar"
 
 policy:
   # Line breaks and the default charset differ on Windows, and kxml reads and writes text, so develop, main and a tag
@@ -73,6 +76,15 @@ release:
       - path: com/davils/kxml-core-wasm-js
         artifact: kxml-core-wasm-js
         task: ":kxml-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kxml-core-linuxx64
+        artifact: kxml-core-linuxx64
+        task: ":kxml-core:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kxml-core-macosarm64
+        artifact: kxml-core-macosarm64
+        task: ":kxml-core:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kxml-core-mingwx64
+        artifact: kxml-core-mingwx64
+        task: ":kxml-core:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kxml-core
         artifact: kxml-core
         task: ":kxml-core:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -82,6 +94,15 @@ release:
       - path: com/davils/kxml-serialization-wasm-js
         artifact: kxml-serialization-wasm-js
         task: ":kxml-serialization:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kxml-serialization-linuxx64
+        artifact: kxml-serialization-linuxx64
+        task: ":kxml-serialization:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kxml-serialization-macosarm64
+        artifact: kxml-serialization-macosarm64
+        task: ":kxml-serialization:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kxml-serialization-mingwx64
+        artifact: kxml-serialization-mingwx64
+        task: ":kxml-serialization:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kxml-serialization
         artifact: kxml-serialization
         task: ":kxml-serialization:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -91,6 +112,15 @@ release:
       - path: com/davils/kxml-document-wasm-js
         artifact: kxml-document-wasm-js
         task: ":kxml-document:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kxml-document-linuxx64
+        artifact: kxml-document-linuxx64
+        task: ":kxml-document:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kxml-document-macosarm64
+        artifact: kxml-document-macosarm64
+        task: ":kxml-document:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kxml-document-mingwx64
+        artifact: kxml-document-mingwx64
+        task: ":kxml-document:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kxml-document
         artifact: kxml-document
         task: ":kxml-document:publishKotlinMultiplatformPublicationToDavilsRepository"
