@@ -132,8 +132,8 @@ internal class ClassDecoder(
         return element.attributes.filterNot { attribute ->
             val isDiscriminator = context.matches(actual = attribute.name, expected = discriminator)
             val isSchemaInstance = attribute.name.namespace == SCHEMA_INSTANCE
-            val isKnown = known.any { shape ->
-                context.matches(actual = attribute.name, expected = shape.name, aliases = shape.aliases)
+            val isKnown = known.any { (val name, val aliases) ->
+                context.matches(actual = attribute.name, expected = name, aliases = aliases)
             }
             isDiscriminator || isKnown || isSchemaInstance
         }
