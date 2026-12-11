@@ -96,13 +96,13 @@ internal class ClassDecoder(
     }
 
     private fun firstChild(shape: PropertyShape): XmlNode.Element? =
-        element.elements.firstOrNull { child -> isNamed(child, shape) }
+        element.elements.firstOrNull { child -> isNamed(child.name, shape) }
 
     private fun childrenOf(shape: PropertyShape): List<XmlNode.Element> =
-        element.elements.filter { child -> isNamed(child, shape) }
+        element.elements.filter { child -> isNamed(child.name, shape) }
 
-    private fun isNamed(child: XmlNode.Element, shape: PropertyShape): Boolean =
-        context.matches(actual = child.name, expected = shape.name, aliases = shape.aliases)
+    private fun isNamed(actual: XmlName, shape: PropertyShape): Boolean =
+        context.matches(actual = actual, expected = shape.name, aliases = shape.aliases)
 
     private fun isDecoded(shape: PropertyShape): Boolean {
         val isFound = values.getOrNull(shape.index) != null
@@ -123,7 +123,7 @@ internal class ClassDecoder(
 
     private fun unknownElements(): List<XmlNode.Element> {
         val known = shapes.filter { shape -> shape.placement == Placement.Element }
-        return element.elements.filterNot { child -> known.any { shape -> isNamed(child, shape) } }
+        return element.elements.filterNot { child -> known.any { shape -> isNamed(child.name, shape) } }
     }
 
     private fun unknownAttributes(): List<XmlAttribute> {
@@ -132,9 +132,7 @@ internal class ClassDecoder(
         return element.attributes.filterNot { attribute ->
             val isDiscriminator = context.matches(actual = attribute.name, expected = discriminator)
             val isSchemaInstance = attribute.name.namespace == SCHEMA_INSTANCE
-            val isKnown = known.any { (val name, val aliases) ->
-                context.matches(actual = attribute.name, expected = name, aliases = aliases)
-            }
+            val isKnown = known.any { shape -> isNamed(attribute.name, shape) }
             isDiscriminator || isKnown || isSchemaInstance
         }
     }
