@@ -289,7 +289,7 @@ internal class XmlScanner(
     }
 
     private fun endTag(): XmlEvent {
-        (val qualified, val range) = tags.endTag()
+        val [qualified, range] = tags.endTag()
         if (cursor.depth > 0 && open.size <= entered.last()) {
             failure(
                 XmlDiagnosticCode.UnbalancedEntity,

@@ -72,9 +72,9 @@ internal class TagReader(
         if (isEmpty) sink.finishNode()
         return RawTag(
             qualified = name,
+            range = cursor.rangeFrom(start),
             attributes = attributes.toList(),
             isEmpty = isEmpty,
-            range = cursor.rangeFrom(start),
         )
     }
 
@@ -95,7 +95,7 @@ internal class TagReader(
         cursor.advance()
         sink.token(kind = XmlSyntaxKind.GREATER_THAN, start = cursor.offset - 1, end = cursor.offset)
         sink.finishNode()
-        return RawTag(qualified = name, attributes = emptyList(), isEmpty = false, range = cursor.rangeFrom(start))
+        return RawTag(qualified = name, range = cursor.rangeFrom(start), attributes = emptyList(), isEmpty = false)
     }
 
     private fun qualifiedName(): String {

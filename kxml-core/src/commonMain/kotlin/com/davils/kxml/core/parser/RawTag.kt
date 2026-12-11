@@ -20,7 +20,7 @@ import com.davils.kore.core.text.TextRange
 
 internal data class RawTag(
     val qualified: String,
+    val range: TextRange,
     val attributes: List<RawAttribute>,
     val isEmpty: Boolean,
-    val range: TextRange,
 )
