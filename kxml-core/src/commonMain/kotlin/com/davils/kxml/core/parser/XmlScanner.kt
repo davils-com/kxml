@@ -289,24 +289,24 @@ internal class XmlScanner(
     }
 
     private fun endTag(): XmlEvent {
-        val tag = tags.endTag()
+        (val qualified, val range) = tags.endTag()
         if (cursor.depth > 0 && open.size <= entered.last()) {
             failure(
                 XmlDiagnosticCode.UnbalancedEntity,
-                tag.range,
+                range,
                 "The entity &${cursor.names.last()}; closes an element it did not open",
             )
         }
-        val top = open.removeLast()
-        if (tag.qualified != top.qualified) {
+        val [opened, name] = open.removeLast()
+        if (qualified != opened) {
             failure(
                 XmlDiagnosticCode.MismatchedTag,
-                tag.range,
-                "The element <${top.qualified}> is closed by </${tag.qualified}>",
+                range,
+                "The element <$opened> is closed by </$qualified>",
             )
         }
         resolver.close()
         syntax.finishNode()
-        return XmlEvent.EndElement(top.name, tag.range)
+        return XmlEvent.EndElement(name, range)
     }
 }

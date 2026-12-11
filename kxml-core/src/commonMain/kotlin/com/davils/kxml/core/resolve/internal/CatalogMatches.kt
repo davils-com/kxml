@@ -29,7 +29,7 @@ internal fun exactMatch(entries: List<CatalogEntry>, identifier: String): Catalo
 internal fun rewrittenMatch(entries: List<CatalogEntry>, identifier: String): CatalogMatch? {
     val matching = entries.filter { entry -> identifier.startsWith(entry.key) }
     val longest = matching.maxByOrNull { entry -> entry.key.length }
-    return longest?.let { entry -> CatalogMatch.Found(entry.target + identifier.substring(entry.key.length)) }
+    return longest?.let { [_, key, target] -> CatalogMatch.Found(target + identifier.substring(key.length)) }
 }
 
 internal fun suffixMatch(entries: List<CatalogEntry>, identifier: String): CatalogMatch? {
