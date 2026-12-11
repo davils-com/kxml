@@ -73,7 +73,7 @@ internal object PatchWriter {
         operation: XmlPatchOperation,
         content: XmlElementBuilder.() -> Unit,
     ): XmlNode.Element = xmlElement(XmlName(local)) {
-        operation.namespaces.forEach { (prefix, uri) -> namespace(prefix = prefix.ifEmpty { null }, uri = uri) }
+        operation.namespaces.forEach { [prefix, uri] -> namespace(prefix = prefix.ifEmpty { null }, uri = uri) }
         attribute(selectorName, operation.selector)
         content()
     }

@@ -71,7 +71,7 @@ class GreenTest : FunSpec({
             val colliding = collidingTexts().map(::name)
             val interned = colliding.map(table::intern)
 
-            interned.zip(colliding).all { (kept, given) -> kept === given } shouldBe true
+            interned.zip(colliding).all { [kept, given] -> kept === given } shouldBe true
         }
     }
 })

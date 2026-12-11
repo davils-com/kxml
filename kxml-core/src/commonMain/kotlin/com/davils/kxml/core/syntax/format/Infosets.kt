@@ -47,13 +47,13 @@ private fun isSameElement(first: XmlNode.Element, second: XmlNode.Element): Bool
     pending.addLast(first to second to false)
     var isSame = true
     while (isSame && pending.isNotEmpty()) {
-        val (pair, isInherited) = pending.removeLast()
-        val (left, right) = pair
+        val [pair, isInherited] = pending.removeLast()
+        val [left, right] = pair
         val isPreserved = isPreserved(left, isInherited)
         val leftChildren = significant(left, isPreserved)
         val rightChildren = significant(right, isPreserved)
         isSame = isSameShell(left, right) && leftChildren.size == rightChildren.size
-        leftChildren.zip(rightChildren).forEach { (leftChild, rightChild) ->
+        leftChildren.zip(rightChildren).forEach { [leftChild, rightChild] ->
             val areElements = leftChild is XmlNode.Element && rightChild is XmlNode.Element
             if (areElements) pending.addLast(leftChild to rightChild to isPreserved)
             isSame = isSame && (areElements || leftChild == rightChild)

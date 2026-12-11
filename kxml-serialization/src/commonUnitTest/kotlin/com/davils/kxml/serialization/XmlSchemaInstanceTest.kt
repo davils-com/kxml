@@ -83,7 +83,7 @@ private val leaves: Arb<Nillable> = Arb.bind(
     genC = Arb.list(texts.orNull(), 0..MOST_TAGS),
 ) { name, count, tags -> Nillable(name = name, count = count, tags = tags) }
 
-private val values: Arb<Nillable> = Arb.bind(genA = leaves, genB = leaves.orNull()) { (name, count, tags), child ->
+private val values: Arb<Nillable> = Arb.bind(genA = leaves, genB = leaves.orNull()) { [name, count, tags], child ->
     Nillable(name = name, count = count, tags = tags, child = child)
 }
 

@@ -53,7 +53,7 @@ internal class Additions(private val context: OperationContext) {
         val element = elementOf(target)
         val written = qualifiedName(operation.name, operation.namespaces)
         val namespaces = ContentNamespaces(context.scopeOf(element), model.name(element), context.charge)
-        val (name, declaration) = namespaces.attributeName(written)
+        val [name, declaration] = namespaces.attributeName(written)
         return context.editor.element(element) { found ->
             val attribute = attributeOf(found, name, operation.value)
             val namespaces = found.namespaces + listOfNotNull(declaration)

@@ -68,7 +68,7 @@ internal class DiffWalk(
         val cost = Alignment.middleCells(old = oldKeys, new = newKeys) + oldKeys.size + newKeys.size
         if (!isStrict && cost > budget.remaining) return false
         budget.charge(cost)
-        val matches = Alignment.matches(old = oldKeys, new = newKeys).map { (left, right) ->
+        val matches = Alignment.matches(old = oldKeys, new = newKeys).map { [left, right] ->
             left + oldRange.first to right + newRange.first
         }
         val bounds = buildList {
@@ -78,8 +78,8 @@ internal class DiffWalk(
         }
         val gaps = bounds.indices.reversed().drop(1)
         return gaps.all { gap ->
-            val (leftOld, leftNew) = bounds[gap]
-            val (rightOld, rightNew) = bounds[gap + 1]
+            val [leftOld, leftNew] = bounds[gap]
+            val [rightOld, rightNew] = bounds[gap + 1]
             val oldGap = leftOld + 1..<rightOld
             val isGapAligned = gapAligned(siblings, oldRange = oldGap, newRange = leftNew + 1..<rightNew)
             val isElement = isGapAligned && leftOld >= oldRange.first && old.isElement(siblings.old[leftOld])
@@ -115,8 +115,8 @@ internal class DiffWalk(
         val before = attributesOf(old, oldElement)
         val after = attributesOf(new, newElement)
         budget.charge((before.size + after.size).toLong())
-        before.entries.forEach { (key, attribute) ->
-            val (written, namespaces) = writtenOf(old.attributeName(attribute))
+        before.entries.forEach { [key, attribute] ->
+            val [written, namespaces] = writtenOf(old.attributeName(attribute))
             val target = "$selector/@$written"
             val replacement = after[key]?.let(new::value)
             if (replacement == null) operations += XmlPatchOperation.Remove(target, namespaces = namespaces)
@@ -129,9 +129,9 @@ internal class DiffWalk(
                 )
             }
         }
-        val added = after.entries.filter { (key, _) -> key !in before }
-        added.forEach { (_, attribute) ->
-            val (written, namespaces) = writtenOf(new.attributeName(attribute))
+        val added = after.entries.filter { [key, _] -> key !in before }
+        added.forEach { [_, attribute] ->
+            val [written, namespaces] = writtenOf(new.attributeName(attribute))
             operations += XmlPatchOperation.AddAttribute(
                 selector = selector,
                 name = written,

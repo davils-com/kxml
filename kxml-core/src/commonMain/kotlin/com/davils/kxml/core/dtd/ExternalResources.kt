@@ -63,7 +63,7 @@ internal class ExternalResources(private val resolver: XmlResolver?, private val
                 "The external resource is longer than ${limits.maximumExternalLength}",
             )
         }
-        val (text, encoding, diagnostics) = SourceDecoding.decode(source)
+        val [text, encoding, diagnostics] = SourceDecoding.decode(source)
         val error = diagnostics.firstOrNull { diagnostic -> diagnostic.severity == Severity.Error }
         if (error != null) failure(error.code, range, error.message)
         return LoadedResource(text = text.removePrefix(BYTE_ORDER_MARK), encoding = encoding, uri = source.uri)

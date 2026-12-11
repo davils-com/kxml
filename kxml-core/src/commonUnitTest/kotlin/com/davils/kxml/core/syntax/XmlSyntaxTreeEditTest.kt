@@ -149,7 +149,7 @@ class XmlSyntaxTreeEditTest : FunSpec({
         }
 
         test("gives the tree of a full parse for any edit of a well-formed document") {
-            checkAll(CASES, edits) { (document, edit) ->
+            checkAll(CASES, edits) { [document, edit] ->
                 shouldEqualFullParse(XmlSyntaxTree.parse(document).edit(listOf(edit)))
             }
         }

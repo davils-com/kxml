@@ -121,7 +121,7 @@ private fun limitOf(text: String, limits: XmlLimits, vararg operations: XmlPatch
 class XmlPatchErrorTest : FunSpec({
     context("an operation") {
         test("fails with the error condition of RFC 5261") {
-            failures.forEach { (operation, code) -> failure(operation).code shouldBe code }
+            failures.forEach { [operation, code] -> failure(operation).code shouldBe code }
         }
 
         test("leaves the patch atomic and names the operation that failed") {
@@ -171,7 +171,7 @@ class XmlPatchErrorTest : FunSpec({
 
     context("a diff document") {
         test("is refused when it is no patch of RFC 5261") {
-            refusals.forEach { (operations, code) -> refusal(operations).code shouldBe code }
+            refusals.forEach { [operations, code] -> refusal(operations).code shouldBe code }
             XmlPatch.read(documentOf("<diff><!--c--> <?pi?></diff>")).toString() shouldBe "Read(operations=0)"
             XmlPatchReading.Refused(refusal("<move sel='a'/>")).toString() shouldContain "invalid-diff-format"
         }

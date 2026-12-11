@@ -64,7 +64,7 @@ class XmlEventTest : FunSpec({
 
             events shouldBe same
             events.map(XmlEvent::hashCode) shouldBe same.map(XmlEvent::hashCode)
-            events.zip(moved).forEach { (event, other) -> event shouldNotBe other }
+            events.zip(moved).forEach { [event, other] -> event shouldNotBe other }
             events.forEach { event -> event shouldNotBe name }
         }
 

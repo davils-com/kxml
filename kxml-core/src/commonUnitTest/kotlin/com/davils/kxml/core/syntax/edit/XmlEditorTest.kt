@@ -144,7 +144,7 @@ class XmlEditorTest : FunSpec({
         test("replaces the whole content and writes an empty-element tag as two tags") {
             val tree = treeOf()
             val editor = XmlEditor(tree)
-            val (empty, full) = tree.rootElement().elements
+            val [empty, full] = tree.rootElement().elements
 
             editor.setText(full, "a<b").edited().text shouldContain "<d>a&lt;b</d>"
             editor.setText(empty, "&").edited().text shouldContain "<c>&amp;</c>"
@@ -177,7 +177,7 @@ class XmlEditorTest : FunSpec({
         test("appends a child to an empty element and to one with content") {
             val tree = treeOf()
             val editor = XmlEditor(tree)
-            val (empty, full) = tree.rootElement().elements
+            val [empty, full] = tree.rootElement().elements
 
             editor.appendElement(empty, "p:e").edited().text shouldContain "<c><p:e/></c>"
             editor.appendElement(full, "e").edited().text shouldContain "<d>x<!--k--><e/></d>"
@@ -198,7 +198,7 @@ class XmlEditorTest : FunSpec({
         test("renames both tags") {
             val tree = treeOf()
             val editor = XmlEditor(tree)
-            val (empty, full) = tree.rootElement().elements
+            val [empty, full] = tree.rootElement().elements
 
             val renamed = editor.rename(full, "p:f")
 
@@ -233,7 +233,7 @@ class XmlEditorTest : FunSpec({
             otherEditor.setText(other.rootElement(), "x").refusal() shouldBe XmlEditRefusal.ForeignElement
             XmlEditResult.Refused(XmlEditRefusal.RootElement).toString() shouldBe "Refused(RootElement)"
             val cases = listOf(broken to XmlEditRefusal.InvalidDocument, other to XmlEditRefusal.ForeignElement)
-            cases.forEach { (source, reason) ->
+            cases.forEach { [source, reason] ->
                 val element = source.rootElement()
                 val editor = XmlEditor(broken.takeIf { reason == XmlEditRefusal.InvalidDocument } ?: treeOf())
                 val results = listOf(

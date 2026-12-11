@@ -38,7 +38,7 @@ internal object ElementWriting {
         is Content.Text -> listOf(xmlElement(name) { text(content.value) })
         is Content.Structure -> listOf(structured(name, content))
         is Content.Items -> content.items.flatMap { item -> named(name, item, entries) }
-        is Content.Entries -> content.entries.map { (key, value) -> entry(name, key to value, entries) }
+        is Content.Entries -> content.entries.map { [key, value] -> entry(name, key to value, entries) }
     }
 
     fun nil(name: XmlName): XmlNode.Element = xmlElement(name) { attribute(SchemaInstance.nil, NIL) }

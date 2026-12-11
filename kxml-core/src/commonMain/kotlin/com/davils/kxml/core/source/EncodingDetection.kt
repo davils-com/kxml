@@ -47,7 +47,7 @@ private val asciiFamily: Detection = Detection.Known(XmlEncoding.Utf8, markLengt
 internal object EncodingDetection {
     fun detect(bytes: ByteArray): Detection {
         val prefix = bytes.take(PREFIX_LENGTH).map { byte -> byte.toInt() and BYTE_MASK }
-        val match = signatures.firstOrNull { (signature, _) -> prefix.take(signature.size) == signature }
+        val match = signatures.firstOrNull { [signature, _] -> prefix.take(signature.size) == signature }
             ?: return asciiFamily
         return match.second
     }

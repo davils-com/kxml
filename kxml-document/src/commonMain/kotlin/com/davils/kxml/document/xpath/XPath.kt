@@ -232,7 +232,7 @@ public class XPath private constructor(
 
         private fun bindingsOf(namespaces: Map<String, String>): OrderedMap<String, String> {
             val bindings = OrderedMap<String, String>()
-            namespaces.forEach { (prefix, uri) ->
+            namespaces.forEach { [prefix, uri] ->
                 val isPrefix = XmlCharacters.isNcName(prefix) && prefix != XmlNamespaces.XMLNS_PREFIX
                 require(isPrefix) { "${SafeText.quoted(prefix)} cannot be the prefix of an XPath expression" }
                 require(uri.isNotEmpty()) { "The prefix $prefix needs a namespace URI" }

@@ -39,12 +39,12 @@ internal class Dtd(val name: String) {
     val isEntityDeclarationRequired: Boolean get() = systemId == null && !hasParameterReferences
 
     fun declaration(): XmlDoctypeDeclaration {
-        val unparsed = generalEntities.entries.mapNotNull { (_, entity) -> unparsedOf(entity) }
+        val unparsed = generalEntities.entries.mapNotNull { [_, entity] -> unparsedOf(entity) }
         return XmlDoctypeDeclaration(
             name = name,
             publicId = publicId,
             systemId = systemId,
-            notations = notations.entries.map { (_, notation) -> notation },
+            notations = notations.entries.map { [_, notation] -> notation },
             unparsedEntities = unparsed,
         )
     }

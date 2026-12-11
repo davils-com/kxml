@@ -84,7 +84,7 @@ public class XmlMergeOptions(
         const val NONE: String = "none"
 
         fun immutableKeys(keys: Map<XmlName, List<XmlName>>): Map<XmlName, List<XmlName>> {
-            val copied = keys.mapValues { (_, attributes) -> attributes.immutableList() }
+            val copied = keys.mapValues { [_, attributes] -> attributes.immutableList() }
             return copied.immutableMap()
         }
     }

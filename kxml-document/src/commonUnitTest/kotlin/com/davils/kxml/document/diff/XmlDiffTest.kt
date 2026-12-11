@@ -203,7 +203,7 @@ class XmlDiffTest : FunSpec({
             val sizes = pairs.keys
 
             shouldGrowLinearly(small = sizes.first(), large = sizes.last()) { key ->
-                val (old, new) = pairs.getValue(key)
+                val [old, new] = pairs.getValue(key)
                 XmlDiff().diff(old = old, new = new)
             }
         }

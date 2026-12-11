@@ -87,7 +87,7 @@ internal class NodeSource(
             declared.forEach { binding -> found.getOrPut(prefixOf(binding)) { binding } }
             current = model.parent(current)
         }
-        val bindings = found.entries.map { (_, binding) -> binding }
+        val bindings = found.entries.map { [_, binding] -> binding }
         return bindings.filter { binding -> binding.uri.isNotEmpty() && binding.prefix != XmlNamespaces.XML_PREFIX }
     }
 }

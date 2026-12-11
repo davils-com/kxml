@@ -49,7 +49,7 @@ public sealed class XmlPatchOperation(public val selector: String, namespaces: M
     public val namespaces: Map<String, String> = PrefixScope.of(namespaces)
 
     init {
-        namespaces.forEach { (prefix, uri) ->
+        namespaces.forEach { [prefix, uri] ->
             require(prefix.isEmpty() || XmlCharacters.isNcName(prefix)) { "${SafeText.quoted(prefix)} is no prefix" }
             require(uri.isNotEmpty()) { "The prefix ${SafeText.quoted(prefix)} needs a namespace URI" }
         }

@@ -50,7 +50,7 @@ internal class AttributeScope(
         val rendered = inheritedInto(own, included).takeIf { isImporting } ?: included
         inherited.open()
         val xmlAttributes = own.filter(::isXml)
-        xmlAttributes.forEach { (name, value) -> inherited.set(key = name.local, value = value) }
+        xmlAttributes.forEach { [name, value] -> inherited.set(key = name.local, value = value) }
         chain.addLast(Link(isIncluded = isIncluded, base = own.firstOrNull(::isBase)?.value))
         return rendered.sortedWith(attributeOrder)
     }
@@ -65,9 +65,9 @@ internal class AttributeScope(
         val entries = inherited.entries()
         charge(entries.size)
         val isSimple = inheritance == Inheritance.SimpleXml
-        val candidates = entries.filter { (local, _) -> !isSimple || local in simpleInheritable }
-        val missing = candidates.filter { (local, _) -> local !in ownNames }
-        val added = missing.map { (local, value) -> xmlAttribute(local = local, value = value) }
+        val candidates = entries.filter { [local, _] -> !isSimple || local in simpleInheritable }
+        val missing = candidates.filter { [local, _] -> local !in ownNames }
+        val added = missing.map { [local, value] -> xmlAttribute(local = local, value = value) }
         if (!isSimple) return included + added
         return fixedBase(included) + added
     }

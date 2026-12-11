@@ -76,7 +76,7 @@ internal fun unwrappedPublicIdUrn(urn: String): String {
     val unwrapped = StringBuilder(urn.length)
     var at = PUBLIC_ID_URN.length
     while (at < urn.length) {
-        val transcription = urnTranscriptions.firstOrNull { (from, _) -> urn.startsWith(from, at, ignoreCase = true) }
+        val transcription = urnTranscriptions.firstOrNull { [from, _] -> urn.startsWith(from, at, ignoreCase = true) }
         val replacement = transcription?.second ?: urn[at].toString()
         unwrapped.append(replacement)
         val consumed = transcription?.first

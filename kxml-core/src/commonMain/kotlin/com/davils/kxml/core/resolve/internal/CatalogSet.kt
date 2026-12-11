@@ -48,7 +48,7 @@ internal class CatalogSet(
         problems = reported.toList()
     }
 
-    val fileCount: Int get() = slots.entries.count { (_, slot) -> slot is CatalogSlot.Loaded }
+    val fileCount: Int get() = slots.entries.count { [_, slot] -> slot is CatalogSlot.Loaded }
 
     fun slotOf(uri: String): CatalogSlot = slots[uri] ?: CatalogSlot.BeyondLimits
 
@@ -62,7 +62,7 @@ internal class CatalogSet(
         val pending = ArrayDeque<Pair<String, Int>>()
         roots.forEach { root -> pending.addLast(root to 0) }
         while (pending.isNotEmpty()) {
-            val (uri, depth) = pending.removeFirst()
+            val [uri, depth] = pending.removeFirst()
             val loaded = uri.takeUnless { uri in slots }?.let { fresh -> loadOne(fresh, depth) }
             loaded?.let { file -> enqueue(file, depth + 1, pending) }
         }

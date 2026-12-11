@@ -118,8 +118,8 @@ private val internal: Xml = xml { doctype = XmlDoctype.Internal }
 
 class XmlWellFormednessTest : FunSpec({
     context("documents that are not well formed") {
-        refusals.forEach { (case, expectation) ->
-            val (text, code) = expectation
+        refusals.forEach { [case, expectation] ->
+            val [text, code] = expectation
 
             test("refuses $case with $code") {
                 Xml.Default.refusal(text) shouldBe code

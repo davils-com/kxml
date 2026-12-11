@@ -94,7 +94,7 @@ internal class Reparse(private val tree: XmlSyntaxTree) {
         val ancestors = path.dropLast(1).map(Step::element)
         val prefix = declarationText() + ancestors.joinToString(separator = "", transform = ::startTagOf)
         val suffix = ancestors.reversed().joinToString(separator = "", transform = ::endTagOf)
-        val (root, diagnostics) = SyntaxParsing.parse(prefix + replaced + suffix, configuration)
+        val [root, diagnostics] = SyntaxParsing.parse(prefix + replaced + suffix, configuration)
         val isClean = diagnostics.isEmpty()
         val nested = generateSequence(soleElementOf(root), ::soleElementOf)
         val element = nested.elementAtOrNull(ancestors.size)
@@ -121,7 +121,7 @@ internal class Reparse(private val tree: XmlSyntaxTree) {
 
     private fun rebuilt(path: List<Step>, element: GreenNode): GreenNode {
         var replacement = element
-        path.asReversed().forEach { (parent, index) ->
+        path.asReversed().forEach { [parent, index] ->
             val children = parent.children.toMutableList()
             children[index] = replacement
             replacement = GreenNode(parent.kind, children.toList())

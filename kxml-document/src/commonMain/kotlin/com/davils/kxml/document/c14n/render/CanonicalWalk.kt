@@ -58,11 +58,11 @@ internal class CanonicalWalk(
         val rendered = attributes.open(element, isIncluded)
         val declarations = namespaces.open(element, isIncluded, rendered)
         if (isIncluded) output.raw("<" + qualifiedName(element))
-        declarations.forEach { (prefix, uri) ->
+        declarations.forEach { [prefix, uri] ->
             val name = XMLNS + ":$prefix".takeIf { prefix.isNotEmpty() }.orEmpty()
             output.attribute(name = name, value = uri)
         }
-        rendered.forEach { (name, value) -> output.attribute(name = name.qualified, value = value) }
+        rendered.forEach { [name, value] -> output.attribute(name = name.qualified, value = value) }
         if (isIncluded) output.raw(">")
         open.addLast(element)
     }

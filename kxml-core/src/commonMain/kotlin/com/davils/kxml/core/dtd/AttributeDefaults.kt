@@ -34,7 +34,7 @@ internal object AttributeDefaults {
             val type = definitions[raw.qualified]?.type
             raw.copy(value = collapsed(raw.value)).takeIf { type?.isTokenized == true } ?: raw
         }
-        val defaults = definitions.entries.mapNotNull { (name, definition) ->
+        val defaults = definitions.entries.mapNotNull { [name, definition] ->
             val value = definition.defaultValue?.takeIf { name !in names }
             value?.let { RawAttribute(qualified = name, value = it, range = tag.range) }
         }

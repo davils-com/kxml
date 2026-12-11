@@ -28,11 +28,11 @@ internal class TextFunctions(private val evaluator: Evaluator) {
         CoreFunction.String to FunctionHandler { arguments, focus -> Value.Text(contextText(arguments, focus)) },
         CoreFunction.Concat to FunctionHandler { arguments, focus -> concat(arguments, focus) },
         CoreFunction.StartsWith to FunctionHandler { arguments, focus ->
-            val (text, prefix) = texts(arguments, focus)
+            val [text, prefix] = texts(arguments, focus)
             Value.Truth(text.startsWith(prefix))
         },
         CoreFunction.Contains to FunctionHandler { arguments, focus ->
-            val (text, pattern) = texts(arguments, focus)
+            val [text, pattern] = texts(arguments, focus)
             Value.Truth(indexIn(text, pattern) >= 0)
         },
         CoreFunction.SubstringBefore to FunctionHandler { arguments, focus -> before(arguments, focus) },
@@ -74,14 +74,14 @@ internal class TextFunctions(private val evaluator: Evaluator) {
     }
 
     private fun before(arguments: List<Expression>, focus: Focus): Value {
-        val (text, pattern) = texts(arguments, focus)
+        val [text, pattern] = texts(arguments, focus)
         val index = indexIn(text, pattern)
         if (index < 0) return Value.Text("")
         return Value.Text(text.substring(startIndex = 0, endIndex = index))
     }
 
     private fun after(arguments: List<Expression>, focus: Focus): Value {
-        val (text, pattern) = texts(arguments, focus)
+        val [text, pattern] = texts(arguments, focus)
         val index = indexIn(text, pattern)
         if (index < 0) return Value.Text("")
         return Value.Text(text.substring(startIndex = index + pattern.length))

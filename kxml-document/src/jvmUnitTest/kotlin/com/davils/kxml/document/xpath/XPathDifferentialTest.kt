@@ -138,7 +138,7 @@ private val queries: Arb<String> = paths.flatMap { path ->
 private val withoutProlog: String = SAMPLE.replace(oldValue = "<!--c0-->", newValue = "")
 private val inner: String = withoutProlog.replace(oldValue = "<?tail t?>", newValue = "")
 
-private fun hasNoSiblingOfAttribute(path: List<String>): Boolean = path.zipWithNext().none { (step, next) ->
+private fun hasNoSiblingOfAttribute(path: List<String>): Boolean = path.zipWithNext().none { [step, next] ->
     step.startsWith("attribute::") && next.contains("sibling::")
 }
 

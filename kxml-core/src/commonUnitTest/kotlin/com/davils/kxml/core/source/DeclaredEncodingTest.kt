@@ -50,7 +50,7 @@ class DeclaredEncodingTest : FunSpec({
             DeclaredEncoding.of("<?xml version='1.0'${CRLF}encoding$LF=$CR'Latin1'?>") shouldBe "Latin1"
         }
 
-        unreadable.forEach { (case, text) ->
+        unreadable.forEach { [case, text] ->
             test("is not read from $case") {
                 DeclaredEncoding.of(text).shouldBeNull()
             }

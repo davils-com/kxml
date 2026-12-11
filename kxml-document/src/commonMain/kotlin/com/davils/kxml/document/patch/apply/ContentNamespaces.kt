@@ -75,8 +75,8 @@ internal class ContentNamespaces(
         fun name(name: XmlName, isElement: Boolean): XmlName {
             val uri = name.namespace ?: return unqualified(name, isElement)
             val scope = scope()
-            val bound = scope.entries.filter { (prefix, found) -> found == uri && (isElement || prefix.isNotEmpty()) }
-            val candidates = bound.map { (prefix, _) -> prefix }
+            val bound = scope.entries.filter { [prefix, found] -> found == uri && (isElement || prefix.isNotEmpty()) }
+            val candidates = bound.map { [prefix, _] -> prefix }
             val written = name.prefix ?: DEFAULT_PREFIX
             val prefix = chosen(candidates = candidates, written = written, uri = uri)
                 ?: declared(name, uri = uri, isElement = isElement)

@@ -41,7 +41,7 @@ internal class GreenBuilder(private val text: String) : SyntaxSink {
     }
 
     override fun finishNode() {
-        val (kind, first) = parents.removeAt(parents.lastIndex)
+        val [kind, first] = parents.removeAt(parents.lastIndex)
         val node = GreenNode(kind, children.subList(first, children.size).toList())
         while (children.size > first) children.removeAt(children.lastIndex)
         children.add(node)

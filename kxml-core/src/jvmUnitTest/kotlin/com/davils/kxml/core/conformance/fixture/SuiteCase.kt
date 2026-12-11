@@ -76,7 +76,7 @@ internal class SuiteCase(
 
         private fun caseOf(base: Path, tag: String): SuiteCase {
             val attributes = attribute.findAll(tag).associate { match ->
-                val (name, doubleQuoted, singleQuoted) = match.destructured
+                val [name, doubleQuoted, singleQuoted] = match.destructured
                 name to doubleQuoted.ifEmpty { singleQuoted }
             }
             val id = attributes.getValue("ID")

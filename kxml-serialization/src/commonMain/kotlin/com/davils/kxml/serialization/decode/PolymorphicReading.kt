@@ -30,7 +30,7 @@ internal class PolymorphicReading(private val context: DecodeContext) {
     fun <T> decode(deserializer: DeserializationStrategy<T>, decoder: NodeDecoder): T {
         val polymorphic = deserializer as? AbstractPolymorphicSerializer<*> ?: return deserializer.deserialize(decoder)
         val element = elementOf(decoder.value)
-        val (name, content) = typed(element)
+        val [name, content] = typed(element)
         val concrete = polymorphic.findPolymorphicSerializerOrNull(decoder, name) ?: context.fail(
             XmlDiagnosticCode.UnknownPolymorphicType,
             element.range,

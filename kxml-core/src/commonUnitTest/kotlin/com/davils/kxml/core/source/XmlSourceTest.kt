@@ -127,7 +127,7 @@ class XmlSourceTest : FunSpec({
             "UTF-32BE" to { text -> utf32(text, isBigEndian = true) },
         )
 
-        encoders.forEach { (encoding, encode) ->
+        encoders.forEach { [encoding, encode] ->
             test("read $encoding") {
                 parsedText(XmlSource.of(encode(MARK + DOCUMENT), name = "key.xml")) shouldBe "über"
             }

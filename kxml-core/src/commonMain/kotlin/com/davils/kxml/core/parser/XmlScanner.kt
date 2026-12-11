@@ -150,7 +150,7 @@ internal class XmlScanner(
             enterEntity()
             return null
         }
-        val (_, reader) = contentReaders.first { (prefix, _) -> cursor.startsWith(prefix) }
+        val [_, reader] = contentReaders.first { [prefix, _] -> cursor.startsWith(prefix) }
         return reader()
     }
 
@@ -187,7 +187,7 @@ internal class XmlScanner(
     private fun outside(): XmlEvent? {
         cursor.skipWhitespace(syntax)
         if (cursor.isAtEnd) return finish()
-        val (_, reader) = outsideReaders.first { (prefix, _) -> cursor.startsWith(prefix) }
+        val [_, reader] = outsideReaders.first { [prefix, _] -> cursor.startsWith(prefix) }
         return reader()
     }
 

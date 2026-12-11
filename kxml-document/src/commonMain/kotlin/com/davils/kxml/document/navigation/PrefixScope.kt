@@ -39,15 +39,15 @@ internal class PrefixScope private constructor(
 
     fun with(added: Iterable<Pair<String, String>>): PrefixScope {
         val layer = OrderedMap<String, String>()
-        added.forEach { (prefix, uri) -> layer[prefix] = uri }
+        added.forEach { [prefix, uri] -> layer[prefix] = uri }
         return PrefixScope(layer, parent = this)
     }
 
     private fun flattened(): List<Pair<String, String>> {
         val layers = generateSequence(this) { scope -> scope.parent }.toList()
         val merged = OrderedMap<String, String>()
-        layers.asReversed().forEach { scope -> scope.own.entries.forEach { (prefix, uri) -> merged[prefix] = uri } }
-        return merged.entries.filter { (_, uri) -> uri.isNotEmpty() }
+        layers.asReversed().forEach { scope -> scope.own.entries.forEach { [prefix, uri] -> merged[prefix] = uri } }
+        return merged.entries.filter { [_, uri] -> uri.isNotEmpty() }
     }
 
     companion object {
@@ -58,7 +58,7 @@ internal class PrefixScope private constructor(
     }
 
     private class EntrySet(pairs: List<Pair<String, String>>) : AbstractSet<Map.Entry<String, String>>() {
-        private val members: List<Map.Entry<String, String>> = pairs.map { (prefix, uri) ->
+        private val members: List<Map.Entry<String, String>> = pairs.map { [prefix, uri] ->
             Entry(
                 key = prefix,
                 value = uri,

@@ -113,7 +113,7 @@ class XPathParseTest : FunSpec({
         }
 
         test("is refused with the reason and the offset") {
-            refused.forEach { (expression, reason) ->
+            refused.forEach { [expression, reason] ->
                 val error = shouldThrow<IllegalArgumentException> {
                     XPath.parse(expression, namespaces = sampleNamespaces)
                 }

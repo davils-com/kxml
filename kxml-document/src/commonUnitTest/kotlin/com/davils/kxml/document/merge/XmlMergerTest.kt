@@ -56,7 +56,7 @@ private val canonicalizer: XmlCanonicalizer = XmlCanonicalizer(XmlCanonicalizati
 private fun canonicalOf(document: XmlDocument): String = canonicalizer.canonicalize(document).decodeToString()
 
 private fun merged(vararg layers: Pair<String, String>, merger: XmlMerger = keyed): XmlMerged =
-    merger.merge(layers.map { (name, text) -> XmlLayer(name, documentOf(text)) })
+    merger.merge(layers.map { [name, text] -> XmlLayer(name, documentOf(text)) })
 
 private fun shouldMergeTo(merged: XmlMerged, expected: String) {
     canonicalOf(merged.document) shouldBe canonicalOf(documentOf(expected))

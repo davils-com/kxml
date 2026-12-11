@@ -58,17 +58,17 @@ private fun bytesOf(hex: String): ByteArray {
 
 class EncodingDetectionTest : FunSpec({
     context("the byte order marks and prefixes of Appendix F") {
-        knownPrefixes.forEach { (prefix, expected) ->
+        knownPrefixes.forEach { [prefix, expected] ->
             test("$prefix is detected as ${expected.first} with a mark of ${expected.second} bytes") {
                 val detection = EncodingDetection.detect(bytesOf(prefix))
-                val (encoding, markLength) = detection.shouldBeInstanceOf<Detection.Known>()
+                val [encoding, markLength] = detection.shouldBeInstanceOf<Detection.Known>()
 
                 encoding shouldBe expected.first
                 markLength shouldBe expected.second
             }
         }
 
-        unknownPrefixes.forEach { (prefix, layout) ->
+        unknownPrefixes.forEach { [prefix, layout] ->
             test("$prefix is detected as an encoding kxml does not read") {
                 val detection = EncodingDetection.detect(bytesOf(prefix)).shouldBeInstanceOf<Detection.Unknown>()
 

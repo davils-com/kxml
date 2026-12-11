@@ -151,7 +151,7 @@ public class XmlSyntaxTree internal constructor(
          * @since 1.0.0
          */
         public fun parse(text: String, xml: Xml = Xml.Default): XmlSyntaxTree {
-            val (root, diagnostics) = SyntaxParsing.parse(text, xml.configuration)
+            val [root, diagnostics] = SyntaxParsing.parse(text, xml.configuration)
             return XmlSyntaxTree(text = text, green = root, diagnostics = diagnostics, xml = xml)
         }
     }

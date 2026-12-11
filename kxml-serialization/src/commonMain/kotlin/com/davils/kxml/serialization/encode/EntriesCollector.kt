@@ -25,5 +25,5 @@ internal class EntriesCollector : ContentCollector {
         contents += content
     }
 
-    override fun build(): Content = Content.Entries(contents.chunked(PAIR) { (key, value) -> key to value })
+    override fun build(): Content = Content.Entries(contents.chunked(PAIR) { [key, value] -> key to value })
 }

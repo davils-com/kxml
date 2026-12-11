@@ -94,7 +94,7 @@ internal class DoctypeReader(
         val hasSpace = lexer.space()
         val hasExternalId = hasSpace && (lexer.isKeyword(SYSTEM) || lexer.isKeyword(PUBLIC))
         if (hasExternalId) {
-            val (publicId, systemId) = externalId(isSystemOptional = false)
+            val [publicId, systemId] = externalId(isSystemOptional = false)
             dtd.publicId = publicId
             dtd.systemId = systemId
             lexer.space()
@@ -130,7 +130,7 @@ internal class DoctypeReader(
 
     private fun declarations(dtd: Dtd, depth: Int, terminator: String?) {
         while (hasDeclaration(depth, terminator)) {
-            val (_, read) = declarations.first { (prefix, _) -> cursor.startsWith(prefix) }
+            val [_, read] = declarations.first { [prefix, _] -> cursor.startsWith(prefix) }
             lexer.base = cursor.depth
             read(dtd)
             lexer.base = DtdLexer.NO_BASE
@@ -204,7 +204,7 @@ internal class DoctypeReader(
                 isExternallyDeclared = cursor.isExternal,
             )
         }
-        val (publicId, systemId) = externalId(isSystemOptional = false)
+        val [publicId, systemId] = externalId(isSystemOptional = false)
         return EntityDefinition(
             name = name,
             isParameter = isParameter,
@@ -328,7 +328,7 @@ internal class DoctypeReader(
         lexer.requiredSpace("after <!NOTATION")
         val name = lexer.name(isQualified = false)
         lexer.requiredSpace("after the name of a notation")
-        val (publicId, systemId) = externalId(isSystemOptional = true)
+        val [publicId, systemId] = externalId(isSystemOptional = true)
         lexer.close(start)
         sink.finishNode()
         val notation = XmlNotation(name = name, publicId = publicId, systemId = systemId)

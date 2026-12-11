@@ -29,7 +29,7 @@ internal class InclusiveSubsetNamespaces(private val membership: Membership) : N
         val declarations = mutableListOf<Declaration>()
         val isUndeclared = isIncluded && DEFAULT_PREFIX !in own && ancestor[DEFAULT_PREFIX] != null
         if (isUndeclared) declarations += Declaration(prefix = DEFAULT_PREFIX, uri = "")
-        own.forEach { (prefix, uri) ->
+        own.forEach { [prefix, uri] ->
             val isXml = prefix == XmlNamespaces.XML_PREFIX && uri == XmlNamespaces.XML
             if (!isXml && ancestor[prefix] != uri) declarations += Declaration(prefix, uri)
         }

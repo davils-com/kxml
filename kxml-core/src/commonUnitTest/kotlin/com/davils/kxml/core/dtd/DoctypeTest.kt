@@ -265,7 +265,7 @@ class DoctypeTest : FunSpec({
     }
 
     context("a malformed declaration") {
-        malformed.forEach { (case, declaration) ->
+        malformed.forEach { [case, declaration] ->
             test("is refused for $case") {
                 val code = internal.refusal("<!DOCTYPE a [$declaration]><a/>")
 

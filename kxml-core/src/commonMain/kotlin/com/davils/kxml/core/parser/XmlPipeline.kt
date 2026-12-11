@@ -58,7 +58,7 @@ internal class XmlPipeline(private val configuration: XmlConfiguration) {
     }
 
     private fun decoded(source: XmlSource): XmlReader {
-        val (text, encoding, diagnostics) = SourceDecoding.decode(source)
+        val [text, encoding, diagnostics] = SourceDecoding.decode(source)
         val isRefused = diagnostics.any { diagnostic -> diagnostic.severity == Severity.Error }
         val scanner = XmlScanner(
             text = text,

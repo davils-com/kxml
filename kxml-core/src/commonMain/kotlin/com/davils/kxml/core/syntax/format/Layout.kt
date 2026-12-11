@@ -62,7 +62,7 @@ internal class Layout(private val tree: XmlSyntaxTree, private val options: XmlE
         val nodes = document.children.filter { child -> child.kind !in documentTokens }
         val start = leading.range.end.takeIf { leading.kind == XmlSyntaxKind.BYTE_ORDER_MARK } ?: 0
         replace(TextRange(start = start, end = nodes.first().range.start), "")
-        nodes.zipWithNext().forEach { (before, after) -> gap(before = before, after = after, separator = lineBreak) }
+        nodes.zipWithNext().forEach { [before, after] -> gap(before = before, after = after, separator = lineBreak) }
         replace(TextRange(start = nodes.last().range.end, end = document.range.end), lineBreak)
     }
 
@@ -75,7 +75,7 @@ internal class Layout(private val tree: XmlSyntaxTree, private val options: XmlE
         val startTag = node.children.first()
         val endTag = node.children.last()
         gap(before = startTag, after = items.first(), separator = inner)
-        items.zipWithNext().forEach { (before, after) -> gap(before = before, after = after, separator = inner) }
+        items.zipWithNext().forEach { [before, after] -> gap(before = before, after = after, separator = inner) }
         gap(before = items.last(), after = endTag, separator = lineBreak + indentOf(depth))
     }
 

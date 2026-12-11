@@ -30,7 +30,7 @@ internal object Alignment {
         )
         return buildList {
             (0..<prefix).mapTo(this) { index -> index to index }
-            middle.mapTo(this) { (left, right) -> left + prefix to right + prefix }
+            middle.mapTo(this) { [left, right] -> left + prefix to right + prefix }
             (0..<suffix).mapTo(this) { offset -> old.size - suffix + offset to new.size - suffix + offset }
         }
     }
