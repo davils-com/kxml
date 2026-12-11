@@ -15,9 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **kxml builds on Kore 3.3.0, Kreate 5.9.0 and Kotlin 2.5.0.** Kore 3.3.0 brings the native targets kxml needs; the
+- **kxml builds on Kore 3.4.1, Kreate 5.10.0, Kotlin 2.5.0 and Gradle 9.9.4**, and its pipeline runs on
+  kotlin-workflow 2.0.3. Kore 3.3 brings the native targets kxml needs, and with Kore 3.4.1 the XPath functions of
+  `kxml-document` read a number to the nearest double and write its shortest text the same way on every target; the
   Kotlin/Native toolchain is resolved and verified by Kreate, and Node.js gets 4 GiB of heap for the Wasm tests. kxml
   is still compiled against the API of Kotlin 2.4.
+- **The build takes part in local development with Kreate.** A build installed by `kreateLocalPublish` replaces the
+  released one only while local mode is on, and only through the repository of the Kreate settings plugin; the
+  pipeline never uses one.
+- **The pipeline checks `develop` on macOS as well**, the only host whose tests reach the `macosArm64` target, and a
+  release publishes the klibs of every native target beside the JVM and Wasm artifacts.
 
 ## 1.0.3 - 2026-12-03
 
