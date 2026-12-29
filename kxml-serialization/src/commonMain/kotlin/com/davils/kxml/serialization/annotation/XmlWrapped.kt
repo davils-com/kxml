@@ -19,11 +19,12 @@ package com.davils.kxml.serialization.annotation
 import kotlinx.serialization.SerialInfo
 
 /**
- * Wraps the items of a list property in one element named after the property.
+ * Wraps the items of a list property or the entries of a map property in one element named after the property.
  *
- * Without it, every item is written as an element named after the property, side by side with the other properties.
+ * Without it, every item or entry is written as an element named after the property, side by side with the other
+ * properties.
  *
- * @property item the local name of the element of each item.
+ * @property item the local name of the element of each item or entry.
  * @since 1.0.0
  */
 @SerialInfo

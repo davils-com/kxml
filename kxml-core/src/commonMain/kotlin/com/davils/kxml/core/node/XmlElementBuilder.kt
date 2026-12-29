@@ -54,9 +54,12 @@ public class XmlElementBuilder internal constructor(private val name: XmlName) {
     /**
      * Declares a namespace on the element, so that the writer uses [prefix] for [uri].
      *
+     * An empty [uri] takes the declaration back. For the default namespace every document may do so; for a prefix only
+     * one of XML 1.1 may, and the writer refuses the element in any other document.
+     *
      * @param prefix the prefix, or `null` for the default namespace.
-     * @param uri the namespace name.
-     * @throws IllegalArgumentException if [prefix] is not a name without a colon or is bound to an empty [uri].
+     * @param uri the namespace name; empty to undeclare the prefix.
+     * @throws IllegalArgumentException if [prefix] is not a name without a colon.
      * @since 1.0.0
      */
     public fun namespace(prefix: String?, uri: String) {
