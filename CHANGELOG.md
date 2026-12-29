@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **kxml builds on Kore 3.5.0, Kreate 5.12.2 and the pipeline of kotlin-workflow 2.2.0.** The API is unchanged.
   The JVM variants of every module now declare `org.gradle.jvm.version` 25, so Gradle refuses kxml on an older JDK when
   it resolves the dependencies and not at run time.
+- **The build no longer reviews the two character set standards of ISO.** ISO closed the public catalog the audit of
+  the standards reads, so it could not finish. What kxml decodes is unchanged.
 
 ### Fixed
 
