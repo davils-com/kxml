@@ -21,8 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keep their nesting on the heap through `DeepRecursiveFunction`. An expression near the hard ceiling of
   `maximumQueryNesting`, 256 levels, needed more than 1 MiB of stack: it ended in a `StackOverflowError` on a thread of
   the JVM and ended the whole process on Kotlin/Native. The default limit of 64 levels stayed clear of that. Tests run
-  such expressions on a worker thread and on a thread with 128 KiB of stack, so the test binary of `mingwX64` no
-  longer reserves a larger one.
+  such expressions on a worker thread and on a thread with 128 KiB of stack.
 - **A failure of the platform passes through a redaction.** An `OutOfMemoryError`, a `StackOverflowError` or an
   `InterruptedException` that a predicate throws on the JVM is thrown on, and an interrupt leaves the thread
   interrupted, instead of ending in an `IllegalStateException`. The reading of an XML patch, of the expressions of a
