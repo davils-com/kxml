@@ -48,15 +48,21 @@ internal class PolymorphicWriting(private val context: EncodeContext) {
 
     private fun typed(descriptor: SerialDescriptor, content: Content): Content =
         when (context.configuration.polymorphism) {
-            XmlPolymorphism.Attribute -> withDiscriminator(
-                descriptor = descriptor,
-                content = content,
-                discriminatorName = context.configuration.classDiscriminator,
-            )
+            XmlPolymorphism.Attribute -> {
+                withDiscriminator(
+                    descriptor = descriptor,
+                    content = content,
+                    discriminatorName = context.configuration.classDiscriminator,
+                )
+            }
 
-            XmlPolymorphism.SchemaType -> withDiscriminator(descriptor, content, SchemaInstance.type)
+            XmlPolymorphism.SchemaType -> {
+                withDiscriminator(descriptor, content, SchemaInstance.type)
+            }
 
-            XmlPolymorphism.Element -> wrapped(descriptor, content)
+            XmlPolymorphism.Element -> {
+                wrapped(descriptor, content)
+            }
         }
 
     private fun withDiscriminator(descriptor: SerialDescriptor, content: Content, discriminatorName: XmlName): Content {

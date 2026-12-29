@@ -30,12 +30,16 @@ internal object SourceDecoding {
 
     private fun decode(bytes: ByteArray, charset: String?): DecodedSource =
         when (val detection = EncodingDetection.detect(bytes)) {
-            is Detection.Unknown -> refused(
-                XmlDiagnosticCode.UnsupportedEncoding,
-                "The bytes start like ${detection.layout}, which kxml does not read",
-            )
+            is Detection.Unknown -> {
+                refused(
+                    XmlDiagnosticCode.UnsupportedEncoding,
+                    "The bytes start like ${detection.layout}, which kxml does not read",
+                )
+            }
 
-            is Detection.Known -> decodeKnown(bytes, detection, charset)
+            is Detection.Known -> {
+                decodeKnown(bytes, detection, charset)
+            }
         }
 
     private fun decodeKnown(bytes: ByteArray, known: Detection.Known, charset: String?): DecodedSource {

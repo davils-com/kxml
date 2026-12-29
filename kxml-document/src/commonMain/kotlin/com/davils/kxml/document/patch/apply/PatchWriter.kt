@@ -46,25 +46,35 @@ internal object PatchWriter {
         XmlDocument(xmlElement(XmlName("diff")) { operations.forEach { operation -> node(elementOf(operation)) } })
 
     private fun elementOf(operation: XmlPatchOperation): XmlNode.Element = when (operation) {
-        is XmlPatchOperation.Add -> written("add", operation) {
-            positions[operation.position]?.let { position -> attribute(positionName, position) }
-            operation.content.forEach(::node)
+        is XmlPatchOperation.Add -> {
+            written("add", operation) {
+                positions[operation.position]?.let { position -> attribute(positionName, position) }
+                operation.content.forEach(::node)
+            }
         }
 
-        is XmlPatchOperation.AddAttribute -> written("add", operation) {
-            attribute(typeName, "@${operation.name}")
-            textOf(operation.value)
+        is XmlPatchOperation.AddAttribute -> {
+            written("add", operation) {
+                attribute(typeName, "@${operation.name}")
+                textOf(operation.value)
+            }
         }
 
-        is XmlPatchOperation.AddNamespace -> written("add", operation) {
-            attribute(typeName, "namespace::${operation.prefix}")
-            textOf(operation.uri)
+        is XmlPatchOperation.AddNamespace -> {
+            written("add", operation) {
+                attribute(typeName, "namespace::${operation.prefix}")
+                textOf(operation.uri)
+            }
         }
 
-        is XmlPatchOperation.Replace -> written("replace", operation) { operation.content.forEach(::node) }
+        is XmlPatchOperation.Replace -> {
+            written("replace", operation) { operation.content.forEach(::node) }
+        }
 
-        is XmlPatchOperation.Remove -> written("remove", operation) {
-            whitespaces[operation.whitespace]?.let { whitespace -> attribute(whitespaceName, whitespace) }
+        is XmlPatchOperation.Remove -> {
+            written("remove", operation) {
+                whitespaces[operation.whitespace]?.let { whitespace -> attribute(whitespaceName, whitespace) }
+            }
         }
     }
 
