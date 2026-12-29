@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.1 - 2026-12-29
+
+### Changed
+
+- **kxml builds on Kore 3.5.0, Kreate 5.12.2 and the pipeline of kotlin-workflow 2.2.0.** The API is unchanged.
+  The JVM variants of every module now declare `org.gradle.jvm.version` 25, so Gradle refuses kxml on an older JDK when
+  it resolves the dependencies and not at run time.
+
+### Fixed
+
+- **A deeply nested XPath expression no longer overflows the stack.** The parser and the evaluator of `kxml-document`
+  keep their nesting on the heap through `DeepRecursiveFunction`. An expression near the hard ceiling of
+  `maximumQueryNesting`, 256 levels, needed more than 1 MiB of stack: it ended in a `StackOverflowError` on a thread of
+  the JVM and ended the whole process on Kotlin/Native. The default limit of 64 levels stayed clear of that. Tests run
+  such expressions on a worker thread and on a thread with 128 KiB of stack, so the test binary of `mingwX64` no
+  longer reserves a larger one.
+- **A failure of the platform passes through a redaction.** An `OutOfMemoryError`, a `StackOverflowError` or an
+  `InterruptedException` that a predicate throws on the JVM is thrown on, and an interrupt leaves the thread
+  interrupted, instead of ending in an `IllegalStateException`. The reading of an XML patch, of the expressions of a
+  redaction and of base64 data catches only the refusal it expects as well.
+- **The documentation says what kxml does.** The KDoc of `XmlElementBuilder.namespace` says that an empty URI undeclares
+  a prefix and that the writer refuses it outside XML 1.1, that of `XmlWrapped` names maps, and the README says that
+  the Wasm target is tested under Node.js ([#2](https://github.com/davils-com/kxml/issues/2)).
+
 ## 1.1.0 - 2026-12-11
 
 ### Added

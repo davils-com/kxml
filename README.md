@@ -12,8 +12,8 @@ untrusted documents. It is built on [Kore](https://github.com/davils-com/kore) a
 | `kxml-document` | `com.davils:kxml-document` | Tools for whole documents on top of `kxml-core` |
 
 All modules are Kotlin Multiplatform libraries with the targets `jvm`, `wasmJs`, `linuxX64`, `macosArm64` and
-`mingwX64`, like Kore 3.3. The JVM target requires JDK 25; the Wasm target runs in the browser and under Node.js.
-kxml is written for Kotlin 2.4 or newer.
+`mingwX64`, like Kore. The JVM target requires JDK 25; the Wasm target is tested under Node.js and runs in the
+browser as well. kxml is written for Kotlin 2.4 or newer.
 `kxml-core` depends on `kore-core`; `kxml-serialization` adds `kotlinx-serialization-core`, and `kxml-document` depends
 on `kxml-core` alone. On the JVM they are named Java modules, `com.davils.kxml.core`, `com.davils.kxml.serialization`
 and `com.davils.kxml.document`.
@@ -38,7 +38,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.davils:kxml-serialization:1.1.0")
+    implementation("com.davils:kxml-serialization:1.1.1")
 }
 ```
 
