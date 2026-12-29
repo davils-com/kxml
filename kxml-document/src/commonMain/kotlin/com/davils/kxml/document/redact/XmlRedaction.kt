@@ -19,6 +19,8 @@ package com.davils.kxml.document.redact
 
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
+import com.davils.kore.core.outcome.getOrNull
+import com.davils.kore.core.outcome.outcomeOf
 import com.davils.kore.core.text.SafeText
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
@@ -91,7 +93,10 @@ public class XmlRedaction internal constructor(builder: XmlRedactionBuilder) : V
         builder.values.size +
         builder.comments.size
     private val parsed: List<XPath?> = paths.map { path ->
-        runCatching { XPath.parseOrNull(path, namespaces = namespaces, limits = limits) }.getOrNull()
+        val outcome = outcomeOf({ _: IllegalArgumentException -> path }) {
+            XPath.parseOrNull(path, namespaces = namespaces, limits = limits)
+        }
+        outcome.getOrNull()
     }
 
     init {

@@ -16,6 +16,8 @@
 
 package com.davils.kxml.serialization.decode
 
+import com.davils.kore.core.outcome.getOrElse
+import com.davils.kore.core.outcome.outcomeOf
 import com.davils.kore.core.text.TextRange
 import com.davils.kxml.core.diagnostic.XmlDiagnostic
 import com.davils.kxml.core.diagnostic.XmlDiagnosticCode
@@ -92,7 +94,8 @@ internal class DecodeContext(val configuration: XmlFormatConfiguration) {
 
     private fun binary(decoder: NodeDecoder): ByteArray {
         val compact = decoder.decodeString().filterNot(Char::isWhitespace)
-        return runCatching { Base64.decode(compact) }.getOrNull() ?: mismatch(decoder.value.range, "base64 data")
+        val decoded = outcomeOf({ _: IllegalArgumentException -> "base64 data" }) { Base64.decode(compact) }
+        return decoded.getOrElse { expected -> mismatch(decoder.value.range, expected) }
     }
 
     private fun <T> guarded(range: TextRange?, block: () -> T): T = try {

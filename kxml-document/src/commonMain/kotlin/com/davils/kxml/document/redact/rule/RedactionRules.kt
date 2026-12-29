@@ -15,6 +15,7 @@
  */
 package com.davils.kxml.document.redact.rule
 
+import com.davils.kore.core.failure.isolated
 import com.davils.kxml.core.limit.XmlLimits
 import com.davils.kxml.core.name.XmlName
 import com.davils.kxml.document.XmlDocumentLimitException
@@ -83,5 +84,5 @@ internal class RedactionRules(
     }
 
     private fun accepts(predicate: (XmlName) -> Boolean, name: XmlName): Boolean =
-        runCatching { predicate(name) }.getOrElse { throw IllegalStateException(PREDICATE_FAILED) }
+        isolated { predicate(name) }.getOrElse { throw IllegalStateException(PREDICATE_FAILED) }
 }

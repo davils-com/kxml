@@ -15,6 +15,8 @@
  */
 package com.davils.kxml.document.patch.apply
 
+import com.davils.kore.core.outcome.getOrElse
+import com.davils.kore.core.outcome.outcomeOf
 import com.davils.kxml.core.limit.XmlLimits
 import com.davils.kxml.core.name.XmlCharacters
 import com.davils.kxml.core.name.XmlName
@@ -101,10 +103,10 @@ internal class DiffReader(private val limits: XmlLimits) {
         val type = element.attribute(typeName)?.value ?: return contentAddOf(element, selector, scope)
         if (element.attribute(positionName) != null) invalid("an attribute or a namespace takes no pos attribute")
         val value = textOf(element.children) ?: invalid("the content of an attribute or a namespace must be text")
-        val typed = runCatching { typedOf(type = type, value = value, selector = selector, scope = scope) }
-        return typed.getOrElse { failure ->
-            throw failure as? PatchFailure ?: PatchFailure(XmlPatchErrorCode.InvalidAttributeValue, NO_TYPE)
+        val typed = outcomeOf({ _: IllegalArgumentException -> NO_TYPE }) {
+            typedOf(type = type, value = value, selector = selector, scope = scope)
         }
+        return typed.getOrElse(::invalid)
     }
 
     private fun contentAddOf(
