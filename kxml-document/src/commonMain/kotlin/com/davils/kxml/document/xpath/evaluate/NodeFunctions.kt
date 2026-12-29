@@ -17,17 +17,17 @@ package com.davils.kxml.document.xpath.evaluate
 
 import com.davils.kxml.core.name.XmlName
 import com.davils.kxml.document.xpath.syntax.CoreFunction
-import com.davils.kxml.document.xpath.syntax.Expression
 
 internal class NodeFunctions(private val evaluator: Evaluator) {
     private val nodes: NodeAccess = evaluator.nodes
     private val bounds: EvaluationBounds = evaluator.bounds
+    private val conversions: Conversions = evaluator.conversions
 
     val handlers: Map<CoreFunction, FunctionHandler> = mapOf(
         CoreFunction.Last to FunctionHandler { _, focus -> Value.Number(focus.size.toDouble()) },
         CoreFunction.Position to FunctionHandler { _, focus -> Value.Number(focus.position.toDouble()) },
-        CoreFunction.Count to FunctionHandler { arguments, focus -> count(arguments, focus) },
-        CoreFunction.Id to FunctionHandler { arguments, focus -> id(arguments, focus) },
+        CoreFunction.Count to FunctionHandler { arguments, _ -> count(arguments) },
+        CoreFunction.Id to FunctionHandler { arguments, _ -> id(arguments) },
         CoreFunction.LocalName to FunctionHandler { arguments, focus ->
             Value.Text(nameOf(arguments, focus)?.local.orEmpty())
         },
@@ -38,18 +38,18 @@ internal class NodeFunctions(private val evaluator: Evaluator) {
             Value.Text(nameOf(arguments, focus)?.qualified.orEmpty())
         },
         CoreFunction.Lang to FunctionHandler { arguments, focus -> Value.Truth(isLang(arguments, focus)) },
-        CoreFunction.Sum to FunctionHandler { arguments, focus -> sum(arguments, focus) },
+        CoreFunction.Sum to FunctionHandler { arguments, _ -> sum(arguments) },
     )
 
-    private fun count(arguments: List<Expression>, focus: Focus): Value {
-        val keys = evaluator.nodesOf(arguments.single(), focus)
+    private fun count(arguments: List<Value>): Value {
+        val keys = conversions.nodesOf(arguments.single())
         return Value.Number(keys.size.toDouble())
     }
 
-    private fun id(arguments: List<Expression>, focus: Focus): Value {
-        val value = evaluator.evaluate(arguments.single(), focus)
+    private fun id(arguments: List<Value>): Value {
+        val value = arguments.single()
         val keys = (value as? Value.Nodes)?.keys
-        val texts = keys?.map(nodes::stringValueOf) ?: listOf(evaluator.conversions.stringOf(value))
+        val texts = keys?.map(nodes::stringValueOf) ?: listOf(conversions.stringOf(value))
         val collector = evaluator.collector()
         texts.forEach { text ->
             val tokens = normalizedSpaceOf(text).split(' ')
@@ -62,20 +62,20 @@ internal class NodeFunctions(private val evaluator: Evaluator) {
         return Value.Nodes(collector.keys())
     }
 
-    private fun nameOf(arguments: List<Expression>, focus: Focus): XmlName? {
+    private fun nameOf(arguments: List<Value>, focus: Focus): XmlName? {
         val argument = arguments.firstOrNull()
-        val keys = argument?.let { found -> evaluator.nodesOf(found, focus) } ?: longArrayOf(focus.key)
+        val keys = argument?.let(conversions::nodesOf) ?: longArrayOf(focus.key)
         return keys.firstOrNull()?.let(nodes::nameOf)
     }
 
-    private fun isLang(arguments: List<Expression>, focus: Focus): Boolean {
-        val wanted = evaluator.stringOf(arguments.single(), focus).lowercase()
+    private fun isLang(arguments: List<Value>, focus: Focus): Boolean {
+        val wanted = conversions.stringOf(arguments.single()).lowercase()
         val lang = nodes.langOf(focus.key)?.lowercase() ?: return false
         return lang == wanted || lang.startsWith("$wanted-")
     }
 
-    private fun sum(arguments: List<Expression>, focus: Focus): Value {
-        val keys = evaluator.nodesOf(arguments.single(), focus)
+    private fun sum(arguments: List<Value>): Value {
+        val keys = conversions.nodesOf(arguments.single())
         val total = keys.sumOf { key ->
             bounds.charge()
             numberIn(nodes.stringValueOf(key))

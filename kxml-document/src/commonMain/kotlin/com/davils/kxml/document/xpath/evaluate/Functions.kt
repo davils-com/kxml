@@ -16,14 +16,15 @@
 package com.davils.kxml.document.xpath.evaluate
 
 import com.davils.kxml.document.xpath.syntax.CoreFunction
-import com.davils.kxml.document.xpath.syntax.Expression
 
 internal class Functions(evaluator: Evaluator) {
     private val handlers: Map<CoreFunction, FunctionHandler> =
-        NodeFunctions(evaluator).handlers + TextFunctions(evaluator).handlers + logicHandlersOf(evaluator)
+        NodeFunctions(evaluator).handlers +
+            TextFunctions(evaluator.conversions, evaluator.bounds).handlers +
+            logicHandlersOf(evaluator.conversions)
 
-    fun call(call: Expression.Call, focus: Focus): Value {
-        val handler = handlers.getValue(call.function)
-        return handler.call(call.arguments, focus)
+    fun call(function: CoreFunction, arguments: List<Value>, focus: Focus): Value {
+        val handler = handlers.getValue(function)
+        return handler.call(arguments, focus)
     }
 }

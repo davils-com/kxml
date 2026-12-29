@@ -19,26 +19,26 @@ import com.davils.kxml.document.xpath.syntax.CoreFunction
 import kotlin.math.ceil
 import kotlin.math.floor
 
-internal fun logicHandlersOf(evaluator: Evaluator): Map<CoreFunction, FunctionHandler> = mapOf(
-    CoreFunction.Boolean to FunctionHandler { arguments, focus ->
-        Value.Truth(evaluator.truthOf(arguments.single(), focus))
+internal fun logicHandlersOf(conversions: Conversions): Map<CoreFunction, FunctionHandler> = mapOf(
+    CoreFunction.Boolean to FunctionHandler { arguments, _ ->
+        Value.Truth(conversions.truthOf(arguments.single()))
     },
-    CoreFunction.Not to FunctionHandler { arguments, focus ->
-        Value.Truth(!evaluator.truthOf(arguments.single(), focus))
+    CoreFunction.Not to FunctionHandler { arguments, _ ->
+        Value.Truth(!conversions.truthOf(arguments.single()))
     },
     CoreFunction.True to FunctionHandler { _, _ -> Value.Truth(true) },
     CoreFunction.False to FunctionHandler { _, _ -> Value.Truth(false) },
     CoreFunction.Number to FunctionHandler { arguments, focus ->
-        val value = evaluator.argumentOrContext(arguments, focus)
-        Value.Number(evaluator.conversions.numberOf(value))
+        val value = conversions.argumentOrContext(arguments, focus)
+        Value.Number(conversions.numberOf(value))
     },
-    CoreFunction.Floor to FunctionHandler { arguments, focus ->
-        Value.Number(floor(evaluator.numberOf(arguments.single(), focus)))
+    CoreFunction.Floor to FunctionHandler { arguments, _ ->
+        Value.Number(floor(conversions.numberOf(arguments.single())))
     },
-    CoreFunction.Ceiling to FunctionHandler { arguments, focus ->
-        Value.Number(ceil(evaluator.numberOf(arguments.single(), focus)))
+    CoreFunction.Ceiling to FunctionHandler { arguments, _ ->
+        Value.Number(ceil(conversions.numberOf(arguments.single())))
     },
-    CoreFunction.Round to FunctionHandler { arguments, focus ->
-        Value.Number(roundOf(evaluator.numberOf(arguments.single(), focus)))
+    CoreFunction.Round to FunctionHandler { arguments, _ ->
+        Value.Number(roundOf(conversions.numberOf(arguments.single())))
     },
 )

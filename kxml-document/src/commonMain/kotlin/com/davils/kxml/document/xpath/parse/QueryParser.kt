@@ -77,6 +77,15 @@ private val multiplications: Map<TokenKind, Operation> = mapOf(
     TokenKind.Mod to Operation.Modulo,
 )
 
+private fun checked(call: Expression.Call, offset: Int): Expression {
+    val function = call.function
+    if (call.arguments.size !in function.arity) throw QuerySyntaxError("the function takes other arguments", offset)
+    val arguments = call.arguments
+    val isTyped = !function.hasNodeSetArguments || arguments.all { argument -> argument.type == ValueType.NodeSet }
+    if (!isTyped) throw QuerySyntaxError("the function needs a node-set", offset)
+    return call
+}
+
 internal class QueryParser(
     private val tokens: List<Token>,
     private val names: QueryNames,
@@ -87,25 +96,21 @@ internal class QueryParser(
 
     private val current: Token get() = tokens[position]
 
-    private val primaries: Map<TokenKind, (Token) -> Expression> = mapOf(
+    private val leaves: Map<TokenKind, (Token) -> Expression> = mapOf(
         TokenKind.Variable to names::variable,
         TokenKind.Literal to { token -> Expression.Literal(token.text) },
         TokenKind.Number to { token -> Expression.Number(numberIn(token.text)) },
-        TokenKind.FunctionName to ::call,
-        TokenKind.LeftParen to { _ ->
-            val inner = expression()
-            expect(kind = TokenKind.RightParen, reason = "a parenthesis is not closed")
-            inner
-        },
     )
 
+    private val expressions = DeepRecursiveFunction<Unit, Expression> { expression() }
+
     fun parse(): Expression {
-        val parsed = expression()
+        val parsed = expressions(Unit)
         expect(kind = TokenKind.End, reason = "the expression goes on after its end")
         return parsed
     }
 
-    private fun expression(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.expression(): Expression {
         depth += 1
         if (depth > maximumNesting) throw QuerySyntaxError("the expression nests too deep", current.offset)
         val parsed = or()
@@ -113,28 +118,32 @@ internal class QueryParser(
         return parsed
     }
 
-    private fun or(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.or(): Expression {
         val operands = mutableListOf(and())
         while (accept(TokenKind.Or) != null) operands += and()
         return operands.singleOrNull() ?: Expression.Or(operands)
     }
 
-    private fun and(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.and(): Expression {
         val operands = mutableListOf(equality())
         while (accept(TokenKind.And) != null) operands += equality()
         return operands.singleOrNull() ?: Expression.And(operands)
     }
 
-    private fun equality(): Expression = chain(::relational, equalities, Expression::Comparison)
+    private suspend fun DeepRecursiveScope<Unit, Expression>.equality(): Expression =
+        chain({ relational() }, equalities, Expression::Comparison)
 
-    private fun relational(): Expression = chain(::additive, relations, Expression::Comparison)
+    private suspend fun DeepRecursiveScope<Unit, Expression>.relational(): Expression =
+        chain({ additive() }, relations, Expression::Comparison)
 
-    private fun additive(): Expression = chain(::multiplicative, additions, Expression::Arithmetic)
+    private suspend fun DeepRecursiveScope<Unit, Expression>.additive(): Expression =
+        chain({ multiplicative() }, additions, Expression::Arithmetic)
 
-    private fun multiplicative(): Expression = chain(::unary, multiplications, Expression::Arithmetic)
+    private suspend fun DeepRecursiveScope<Unit, Expression>.multiplicative(): Expression =
+        chain({ unary() }, multiplications, Expression::Arithmetic)
 
-    private fun <O : Enum<O>> chain(
-        operand: () -> Expression,
+    private suspend fun <O : Enum<O>> DeepRecursiveScope<Unit, Expression>.chain(
+        operand: suspend DeepRecursiveScope<Unit, Expression>.() -> Expression,
         operators: Map<TokenKind, O>,
         joined: (Expression, List<Link<O>>) -> Expression,
     ): Expression {
@@ -150,7 +159,7 @@ internal class QueryParser(
         return joined(first, links)
     }
 
-    private fun unary(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.unary(): Expression {
         var signs = 0
         while (accept(TokenKind.Minus) != null) signs += 1
         val operand = union()
@@ -158,7 +167,7 @@ internal class QueryParser(
         return Expression.Negation(operand, isNegated = signs % 2 == 1)
     }
 
-    private fun union(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.union(): Expression {
         val start = current.offset
         val operands = mutableListOf(path())
         while (accept(TokenKind.Pipe) != null) operands += path()
@@ -167,12 +176,12 @@ internal class QueryParser(
         return operands.singleOrNull() ?: Expression.Union(operands)
     }
 
-    private fun path(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.path(): Expression {
         if (current.kind in filterStarts) return filterPath()
         return locationPath()
     }
 
-    private fun locationPath(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.locationPath(): Expression {
         val isRoot = accept(TokenKind.Slash) != null
         val isDescending = !isRoot && accept(TokenKind.DoubleSlash) != null
         val steps = mutableListOf<Step>()
@@ -181,7 +190,7 @@ internal class QueryParser(
         return Expression.Path(base = null, isAbsolute = isRoot || isDescending, steps = steps)
     }
 
-    private fun filterPath(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.filterPath(): Expression {
         val start = current.offset
         val primary = primary()
         val predicates = predicates()
@@ -197,7 +206,7 @@ internal class QueryParser(
         return Expression.Path(base = filter, isAbsolute = false, steps = steps)
     }
 
-    private fun relativeSteps(): List<Step> {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.relativeSteps(): List<Step> {
         val steps = mutableListOf(step())
         var isFollowed = true
         while (isFollowed) {
@@ -209,7 +218,7 @@ internal class QueryParser(
         return steps
     }
 
-    private fun step(): Step {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.step(): Step {
         val abbreviated = abbreviations[current.kind]
         if (abbreviated != null) {
             position += 1
@@ -242,42 +251,41 @@ internal class QueryParser(
         return names.typeTest(type = test.text, target = target?.text)
     }
 
-    private fun predicates(): List<Expression> {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.predicates(): List<Expression> {
         val predicates = mutableListOf<Expression>()
         while (accept(TokenKind.LeftBracket) != null) {
-            predicates += expression()
+            predicates += callRecursive(Unit)
             expect(kind = TokenKind.RightBracket, reason = "a predicate needs a closing bracket")
         }
         return predicates
     }
 
-    private fun primary(): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.primary(): Expression {
         val token = current
         position += 1
-        val read = primaries.getValue(token.kind)
-        return read(token)
+        val leaf = leaves[token.kind]
+        if (leaf != null) return leaf(token)
+        return nested(token)
     }
 
-    private fun call(token: Token): Expression {
+    private suspend fun DeepRecursiveScope<Unit, Expression>.nested(token: Token): Expression {
+        if (token.kind == TokenKind.FunctionName) return call(token)
+        val inner = callRecursive(Unit)
+        expect(kind = TokenKind.RightParen, reason = "a parenthesis is not closed")
+        return inner
+    }
+
+    private suspend fun DeepRecursiveScope<Unit, Expression>.call(token: Token): Expression {
         val function = CoreFunction.of(token.text)
             ?: throw QuerySyntaxError("the function is not one of the core library", token.offset)
         expect(kind = TokenKind.LeftParen, reason = "a function call needs parentheses")
         val arguments = mutableListOf<Expression>()
         if (accept(TokenKind.RightParen) == null) {
-            arguments += expression()
-            while (accept(TokenKind.Comma) != null) arguments += expression()
+            arguments += callRecursive(Unit)
+            while (accept(TokenKind.Comma) != null) arguments += callRecursive(Unit)
             expect(kind = TokenKind.RightParen, reason = "a function call needs a closing parenthesis")
         }
         return checked(Expression.Call(function, arguments), token.offset)
-    }
-
-    private fun checked(call: Expression.Call, offset: Int): Expression {
-        val function = call.function
-        if (call.arguments.size !in function.arity) throw QuerySyntaxError("the function takes other arguments", offset)
-        val arguments = call.arguments
-        val isTyped = !function.hasNodeSetArguments || arguments.all { argument -> argument.type == ValueType.NodeSet }
-        if (!isTyped) throw QuerySyntaxError("the function needs a node-set", offset)
-        return call
     }
 
     private fun accept(kind: TokenKind): Token? {

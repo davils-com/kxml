@@ -15,8 +15,6 @@
  */
 package com.davils.kxml.document.xpath.evaluate
 
-import com.davils.kxml.document.xpath.syntax.Expression
-
 internal fun interface FunctionHandler {
-    fun call(arguments: List<Expression>, focus: Focus): Value
+    fun call(arguments: List<Value>, focus: Focus): Value
 }

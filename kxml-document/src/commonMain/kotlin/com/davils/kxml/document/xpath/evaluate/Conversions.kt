@@ -19,6 +19,14 @@ private const val TRUE: String = "true"
 private const val FALSE: String = "false"
 
 internal class Conversions(private val nodes: NodeAccess) {
+    fun argumentOrContext(arguments: List<Value>, focus: Focus): Value =
+        arguments.firstOrNull() ?: Value.Nodes(longArrayOf(focus.key))
+
+    fun nodesOf(value: Value): LongArray {
+        val nodes = value as Value.Nodes
+        return nodes.keys
+    }
+
     fun stringOf(value: Value): String = when (value) {
         is Value.Nodes -> firstValueOf(value.keys)
         is Value.Text -> value.value
